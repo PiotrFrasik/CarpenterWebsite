@@ -5,9 +5,11 @@ requires-python = ">=3.13"
 dependencies = [
     "django>=6.1,<6.2",
     "django-environ>=0.14.0",
+    "django-imagekit>=6.1.1",
     "django-solo>=2.8.0",
     "djangorestframework>=3.18.3",
     "gunicorn>=27.0.1",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.3.9",
 ]
 
