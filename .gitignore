@@ -1,7 +1,6 @@
- Virtual environment
+# Virtual environment
 venv/
 .venv/
-.env
 
 # Python cache
 __pycache__/
@@ -14,8 +13,8 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 media/
-cv_files/
 staticfiles/ 
+.pytest_cache/
 
 # Environment variables
 .env
@@ -25,3 +24,6 @@ staticfiles/
 # IDE
 .vscode/
 .idea/
+
+# Ruff
+.ruff_cache/
