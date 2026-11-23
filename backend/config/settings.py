@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "solo",
     "core",
+    "portfolio",
+    "imagekit",
 ]
 
 MIDDLEWARE = [
