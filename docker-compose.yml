@@ -16,5 +16,22 @@ services:
     ports:
       - "127.0.0.1:5433:5432"
 
+
+  web:
+    build: ./backend
+    container_name: django-carpenter
+    restart: unless-stopped
+    command: sh -c "python manage.py migrate"
+    environment:
+      POSTGRES_HOST: DB
+      POSTGRES_PORT: "5432"
+    ports:
+      - "127.0.0.1:8001:8000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   postgres_data:
