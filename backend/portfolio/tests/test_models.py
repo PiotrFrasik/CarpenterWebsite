@@ -1,6 +1,7 @@
 import io
 
 import pytest
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 
@@ -11,6 +12,8 @@ from portfolio.models import Project, ProjectImage
 def media_root(settings, tmp_path):
     # Temporary directory
     settings.MEDIA_ROOT = tmp_path
+    # imagekit remembers generated files in the cache; reset it between tests.
+    cache.clear()
 
 
 def make_image(name="photo.jpg", size=(2000, 1500)):
@@ -50,16 +53,12 @@ def test_project_images_sorted_by_order():
 
     ProjectImage.objects.create(
         project=project,
-        image=SimpleUploadedFile(
-            "second.jpg", b"fake image content", content_type="image/jpeg"
-        ),
+        image=make_image("second.jpg"),
         order=2,
     )
     ProjectImage.objects.create(
         project=project,
-        image=SimpleUploadedFile(
-            "first.jpg", b"fake image content", content_type="image/jpeg"
-        ),
+        image=make_image("first.jpg"),
         order=1,
     )
 
@@ -78,9 +77,7 @@ def test_deleting_project_deletes_photos():
 
     ProjectImage.objects.create(
         project=project,
-        image=SimpleUploadedFile(
-            "photo.jpg", b"fake image content", content_type="image/jpeg"
-        ),
+        image=make_image("photo.jpg"),
         order=2,
     )
 
