@@ -6,6 +6,7 @@ from .models import Service, SiteConfig
 
 @admin.register(SiteConfig)
 class SiteConfigAdmin(SingletonModelAdmin):
+    # Generated automatically; a manual edit would break subscribed calendars.
     readonly_fields = ["calendar_token"]
 
 

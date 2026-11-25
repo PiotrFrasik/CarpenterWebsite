@@ -53,6 +53,8 @@ class SiteConfig(SingletonModel):
 
     demo_mode = models.BooleanField("Tryb demo", default=False)
 
+    # Internal fields below: never add them to the API serializer.
+    # Used by the reviews endpoint to fetch Google reviews.
     google_place_id = models.CharField("Google Place ID", blank=True)
 
     calendar_token = models.CharField(
