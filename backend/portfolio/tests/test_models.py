@@ -1,23 +1,13 @@
 import io
 
 import pytest
-from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 
 from portfolio.models import Project, ProjectImage
 
 
-@pytest.fixture(autouse=True)
-def media_root(settings, tmp_path):
-    # Temporary directory
-    settings.MEDIA_ROOT = tmp_path
-    # imagekit remembers generated files in the cache; reset it between tests.
-    cache.clear()
-
-
 def make_image(name="photo.jpg", size=(2000, 1500)):
-    # Prawdziwy JPEG zrobiony w pamięci, bez pliku na dysku.
     buffer = io.BytesIO()
     Image.new("RGB", size, "brown").save(buffer, format="JPEG")
     return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/jpeg")
@@ -81,7 +71,7 @@ def test_deleting_project_deletes_photos():
         order=2,
     )
 
-    # Check if image exisiting
+    # Check if image existing
     assert ProjectImage.objects.count() == 1
 
     project.delete()
