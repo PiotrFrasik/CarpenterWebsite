@@ -99,7 +99,7 @@ def test_services_sorted_by_order(client, db):
 
 
 def test_service_returns_only_three_fields(client, db):
-    active_service = Service.objects.create(
+    Service.objects.create(
         name="Test Carpentry",
         description="We create custom furniture.",
         price_from=120,
