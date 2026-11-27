@@ -46,14 +46,14 @@ def site_config(db):
     )
 
 
-def test_site_config_get_config_returns_200(client, site_config):
+def test_site_config_contract_fields_returns_200(client, site_config):
     response = client.get(reverse("site-config"))
 
     assert response.status_code == 200
     assert set(response.json()) == SITE_CONFIG_FIELDS
 
 
-def test_site_config_not_returns_token(client, site_config):
+def test_site_config_hides_calendar_token_returns_200(client, site_config):
     response = client.get(reverse("site-config"))
 
     assert response.status_code == 200
@@ -67,7 +67,7 @@ def test_site_config_without_config_returns_200(client, db):
     assert response.status_code == 200
 
 
-def test_service_returns_only_active(client, db):
+def test_services_only_active_returns_200(client, db):
     Service.objects.create(
         name="Test Carpentry",
         description="We create custom furniture.",
@@ -85,10 +85,11 @@ def test_service_returns_only_active(client, db):
 
     response = client.get(reverse("services"))
 
+    assert response.status_code == 200
     assert len(response.json()) == 1
 
 
-def test_services_sorted_by_order(client, db):
+def test_services_sorted_by_order_returns_200(client, db):
     Service.objects.create(name="Second", description="Desc", price_from="200", order=2)
     Service.objects.create(name="First", description="Desc", price_from="100", order=1)
 
@@ -98,7 +99,7 @@ def test_services_sorted_by_order(client, db):
     assert [s["name"] for s in response.json()] == ["First", "Second"]
 
 
-def test_service_returns_only_three_fields(client, db):
+def test_services_only_three_fields_returns_200(client, db):
     Service.objects.create(
         name="Test Carpentry",
         description="We create custom furniture.",

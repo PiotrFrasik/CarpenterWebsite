@@ -5,7 +5,7 @@ from portfolio.models import Project, ProjectImage
 from .test_models import make_image
 
 
-def test_projects_return_only_published(client, db):
+def test_projects_only_published_returns_200(client, db):
     Project.objects.create(
         title="Published project",
         category=Project.Category.KITCHEN,
@@ -24,7 +24,7 @@ def test_projects_return_only_published(client, db):
     assert titles == ["Published project"]
 
 
-def test_filter_by_category(client, db):
+def test_projects_filter_by_category_returns_200(client, db):
     Project.objects.create(
         title="Project_kitchen",
         category=Project.Category.KITCHEN,
@@ -43,7 +43,7 @@ def test_filter_by_category(client, db):
     assert titles == ["Project_kitchen"]
 
 
-def test_empty_alt(client, db):
+def test_projects_empty_alt_uses_title_returns_200(client, db):
     title = "Published project"
 
     project = Project.objects.create(
@@ -61,12 +61,13 @@ def test_empty_alt(client, db):
     assert response.json()[0]["images"][0]["alt"] == title
 
 
-def test_image_has_thumb_full_and_alt(client, db):
+def test_projects_image_has_thumb_full_and_alt_returns_200(client, db):
     project = Project.objects.create(title="Kitchen", category=Project.Category.KITCHEN)
     ProjectImage.objects.create(project=project, image=make_image("photo.jpg"))
 
     response = client.get(reverse("projects"))
 
+    assert response.status_code == 200
     image = response.json()[0]["images"][0]
     assert set(image) == {"thumb", "full", "alt"}
     assert image["thumb"].endswith(".webp")
