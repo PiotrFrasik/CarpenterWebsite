@@ -49,6 +49,11 @@ class ScheduleSettings(SingletonModel):
         default=14,
         validators=[MinValueValidator(1)],
     )
+    min_days_ahead = models.PositiveSmallIntegerField(
+        "Najwcześniejszy termin (dni od dziś)",
+        default=1,
+        help_text="0 = ten sam dzień, 1 = od jutra, 2 = od pojutrza.",
+    )
 
     class Meta:
         verbose_name = "Ustawienia terminów"

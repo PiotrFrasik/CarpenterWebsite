@@ -12,7 +12,7 @@ def get_free_slots(start_date, days, now=None) -> list:
 
     days_ahead = timedelta(days=days)
     today = timezone.localdate(now)
-    first_day = max(start_date, today)
+    first_day = max(start_date, today + timedelta(days=settings.min_days_ahead))
     last_day = min(start_date + days_ahead, today + timedelta(days=settings.days_ahead))
 
     hours_by_weekday = defaultdict(list)
