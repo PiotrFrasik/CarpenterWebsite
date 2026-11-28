@@ -9,6 +9,7 @@ MONDAY = date(2026, 11, 30)
 
 
 def starts(slots):
+    """Return each slot's start time formatted as HH:MM."""
     return [start.strftime("%H:%M") for start, end in slots]
 
 
