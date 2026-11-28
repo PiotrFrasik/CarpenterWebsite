@@ -151,3 +151,9 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+REST_FRAMEWORK = {
+    "DEFAULT_THROTTLE_RATES": {
+        "inquiries": "5/hour",
+    },
+}

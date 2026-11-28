@@ -1,10 +1,14 @@
 from datetime import date, timedelta
 
+from django.db import IntegrityError, transaction
 from django.utils import timezone
+from rest_framework import status
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .models import ScheduleSettings
+from .serializers import InquirySerializer, SlotTaken
 from .slots import get_free_slots
 
 
@@ -40,3 +44,29 @@ class SlotsView(APIView):
                 for start, end in slots
             ]
         )
+
+
+class InquiryCreateView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "inquiries"
+
+    def post(self, request):
+        serializer = InquirySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        # Honeypot: bots fill the hidden field. Pretend success, save nothing.
+        if serializer.validated_data.get("website"):
+            return Response({"id": 0}, status=status.HTTP_201_CREATED)
+
+        serializer.validated_data.pop("website", None)
+        serializer.validated_data.pop("attachment", None)
+
+        try:
+            with transaction.atomic():
+                inquiry = serializer.save()
+        except IntegrityError:
+            # Two people booked the same slot at the same moment: the DB
+            # constraint let only the first one in.
+            raise SlotTaken from None
+
+        return Response({"id": inquiry.id}, status=status.HTTP_201_CREATED)
