@@ -137,9 +137,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-# django-imagekit: create thumb/full right after a photo is uploaded and then
-# trust that the files exist. The default strategy (JustInTime) checks the disk
-# on every .url, i.e. for each image in GET /api/projects/.
+# imagekit: generate thumbnails on upload, skip disk checks on every .url.
 IMAGEKIT_DEFAULT_CACHEFILE_STRATEGY = "imagekit.cachefiles.strategies.Optimistic"
 
 
@@ -151,6 +149,8 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="webmaster@localhost")
 
 REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
