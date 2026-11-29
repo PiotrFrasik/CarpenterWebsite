@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from .emails import send_inquiry_emails
 from .models import ScheduleSettings
 from .serializers import InquirySerializer, SlotTaken
 from .slots import get_free_slots
@@ -59,7 +60,7 @@ class InquiryCreateView(APIView):
             return Response({"id": 0}, status=status.HTTP_201_CREATED)
 
         serializer.validated_data.pop("website", None)
-        serializer.validated_data.pop("attachment", None)
+        attachment = serializer.validated_data.pop("attachment", None)
 
         try:
             with transaction.atomic():
@@ -68,5 +69,7 @@ class InquiryCreateView(APIView):
             # Two people booked the same slot at the same moment: the DB
             # constraint let only the first one in.
             raise SlotTaken from None
+
+        send_inquiry_emails(inquiry, attachment)
 
         return Response({"id": inquiry.id}, status=status.HTTP_201_CREATED)

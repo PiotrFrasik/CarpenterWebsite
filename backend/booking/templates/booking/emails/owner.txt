@@ -1,0 +1,15 @@
+{% autoescape off %}Nowe zgłoszenie ze strony
+
+Imię: {{ inquiry.name }}
+Telefon: {{ inquiry.phone }}
+E-mail: {{ inquiry.email|default:"-" }}
+Miejscowość: {{ inquiry.town|default:"-" }}
+Rodzaj zlecenia: {{ inquiry.get_category_display }}
+Termin pomiaru: {% if inquiry.slot_start %}{{ inquiry.slot_start|date:"l, j E Y, \o H:i" }}{% else %}nie wybrano{% endif %}
+Załącznik: {% if has_attachment %}tak, w załączniku{% else %}brak{% endif %}
+
+Opis / wymiary:
+{{ inquiry.description|default:"-" }}
+
+Zgłoszenie nr {{ inquiry.pk }}, status zmienisz w panelu administracyjnym.
+{% endautoescape %}

@@ -1,0 +1,12 @@
+{% autoescape off %}Dzień dobry {{ inquiry.name }},
+
+dziękujemy za zgłoszenie. Otrzymaliśmy je i wkrótce się odezwiemy.
+{% if inquiry.slot_start %}
+Termin bezpłatnego pomiaru: {{ inquiry.slot_start|date:"l, j E Y, \o H:i" }}
+W załączniku jest plik, który doda ten termin do Twojego kalendarza.
+{% endif %}
+Jeśli chcesz coś zmienić lub odwołać termin, zadzwoń: {{ site_config.phone }}
+
+Pozdrawiamy,
+{{ site_config.company_name }}
+{% endautoescape %}
