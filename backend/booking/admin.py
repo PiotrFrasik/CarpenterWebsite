@@ -26,9 +26,9 @@ class InquiryAdmin(admin.ModelAdmin):
     list_filter = ["status", "category", "created_at"]
     search_fields = ["name", "phone", "email", "town"]
 
-    # Dane od klienta są tylko do odczytu w istniejących zgłoszeniach.
-    # Przy dodawaniu (obj=None) wszystko jest edytowalne, żeby stolarz mógł
-    # wpisać zgłoszenie z telefonu i zająć nim termin na stronie.
+    # Client data is read-only on existing inquiries. When adding (obj=None)
+    # every field is editable, so the carpenter can enter a phone booking
+    # and take the slot on the website.
     def get_readonly_fields(self, request, obj=None):
         if obj is None:
             return []
