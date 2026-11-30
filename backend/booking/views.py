@@ -1,14 +1,20 @@
 from datetime import date, timedelta
 
 from django.db import IntegrityError, transaction
+from django.http import Http404, HttpResponse
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare
+from django.views import View
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from core.models import SiteConfig
+
 from .emails import send_inquiry_emails
-from .models import ScheduleSettings
+from .ical import calendar_bytes, inquiry_event
+from .models import Inquiry, ScheduleSettings
 from .serializers import InquirySerializer, SlotTaken
 from .slots import get_free_slots
 
@@ -73,3 +79,40 @@ class InquiryCreateView(APIView):
         send_inquiry_emails(inquiry, attachment)
 
         return Response({"id": inquiry.id}, status=status.HTTP_201_CREATED)
+
+
+class CalendarFeedView(View):
+    def get(self, request, token):
+
+        site_config = SiteConfig.get_solo()
+
+        # compare_tokens
+        if not constant_time_compare(token, site_config.calendar_token):
+            raise Http404
+
+        since = timezone.now() - timedelta(days=30)
+
+        inquiries = (
+            Inquiry.objects.filter(slot_start__isnull=False, slot_start__gte=since)
+            .exclude(status=Inquiry.Status.CLOSED)
+            .order_by("slot_start")
+        )
+
+        slot_minutes = ScheduleSettings.get_solo().slot_minutes
+        events = []
+
+        for inquiry in inquiries:
+            summary = f"Pomiar: {inquiry.name} - {inquiry.get_category_display()}"
+            description = (
+                f"Tel: {inquiry.phone}\n"
+                f"E-mail: {inquiry.email or '-'}\n\n"
+                f"{inquiry.description}"
+            )
+            events.append(inquiry_event(inquiry, slot_minutes, summary, description))
+
+        calendar_name = f"Pomiary – {site_config.company_name}"
+
+        return HttpResponse(
+            calendar_bytes(events, calendar_name),
+            content_type="text/calendar; charset=utf-8",
+        )

@@ -20,11 +20,14 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from booking.views import CalendarFeedView
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include("core.urls")),
     path("api/", include("portfolio.urls")),
     path("api/", include("booking.urls")),
+    path("calendar/<str:token>.ics", CalendarFeedView.as_view(), name="calendar_feed"),
 ]
 
 if settings.DEBUG:
