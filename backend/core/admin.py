@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.urls import reverse
+from django.utils.html import format_html
 from solo.admin import SingletonModelAdmin
 
 from .models import Service, SiteConfig
@@ -6,8 +8,14 @@ from .models import Service, SiteConfig
 
 @admin.register(SiteConfig)
 class SiteConfigAdmin(SingletonModelAdmin):
-    # Generated automatically; a manual edit would break subscribed calendars.
-    readonly_fields = ["calendar_token"]
+    readonly_fields = ["calendar_link"]
+    exclude = ["calendar_token"]
+
+    # Token is hidden: editing it would break subscribed calendars.
+    @admin.display(description="Link do kalendarza")
+    def calendar_link(self, obj):
+        url = reverse("calendar_feed", args=[obj.calendar_token])
+        return format_html('<a href="{}">{}</a>', url, url)
 
 
 @admin.register(Service)
