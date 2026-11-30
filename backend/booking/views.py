@@ -110,7 +110,7 @@ class CalendarFeedView(View):
             )
             events.append(inquiry_event(inquiry, slot_minutes, summary, description))
 
-        calendar_name = f"Pomiary – {site_config.company_name}"
+        calendar_name = f"Pomiary - {site_config.company_name}"
 
         return HttpResponse(
             calendar_bytes(events, calendar_name),
