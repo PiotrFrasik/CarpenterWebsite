@@ -1,4 +1,4 @@
-from datetime import datetime, time
+from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -6,8 +6,10 @@ from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from django.utils import timezone
+from icalendar import Calendar
 
-from booking.models import Inquiry, WorkingHours
+from booking.models import Inquiry, ScheduleSettings, WorkingHours
+from core.models import SiteConfig
 
 NOW = datetime(2026, 11, 27, 12, 0, tzinfo=ZoneInfo("Europe/Warsaw"))  # Friday
 
@@ -238,3 +240,106 @@ def test_inquiry_too_many_requests_returns_429(client, db):
         response = client.post(reverse("inquiries"), VALID)
 
     assert response.status_code == 429
+
+
+# --- GET /calendar/<token>.ics ---
+@pytest.fixture
+def site_config(db):
+    config = SiteConfig.get_solo()
+    config.company_name = "Carpenter Company"
+    config.save()
+    return config
+
+
+def make_inquiry(slot_start=None, status=Inquiry.Status.NEW):
+    return Inquiry.objects.create(
+        name="John Smith",
+        phone="+48 600 000 000",
+        email="carpenter@example.com",
+        category=Inquiry.Category.KITCHEN,
+        slot_start=slot_start,
+        status=status,
+    )
+
+
+def test_calendar_feed_valid_token_returns_200(client, site_config):
+    response = client.get(reverse("calendar_feed", args=[site_config.calendar_token]))
+
+    assert response.status_code == 200
+    assert response.headers["Content-Type"] == "text/calendar; charset=utf-8"
+    assert b"BEGIN:VCALENDAR" in response.content
+
+
+def test_calendar_feed_wrong_token_returns_404(client, site_config):
+    response = client.get(reverse("calendar_feed", args=["wrong token"]))
+
+    assert response.status_code == 404
+
+
+def test_calendar_feed_non_ascii_token_returns_404(client, site_config):
+    response = client.get(reverse("calendar_feed", args=["żółw"]))
+
+    assert response.status_code == 404
+
+
+def test_calendar_feed_active_inquiry_returns_200(client, site_config):
+    slot = datetime(2026, 11, 30, 9, 30, tzinfo=ZoneInfo("Europe/Warsaw"))
+    inquiry = make_inquiry(slot)
+
+    response = client.get(reverse("calendar_feed", args=[site_config.calendar_token]))
+
+    assert response.status_code == 200
+    events = list(Calendar.from_ical(response.content).walk("VEVENT"))
+    assert len(events) == 1
+    assert str(events[0]["UID"]).startswith(f"inquiry-{inquiry.pk}@")
+    assert "John Smith" in str(events[0]["SUMMARY"])
+    # 9:30 in Warsaw is 8:30 UTC.
+    assert events[0]["DTSTART"].dt == datetime(2026, 11, 30, 8, 30, tzinfo=UTC)
+    assert b"DTSTART:20261130T083000Z" in response.content
+
+
+def test_calendar_feed_skips_inactive_inquiries_returns_200(client, site_config):
+    slot = datetime(2026, 11, 30, 9, 30, tzinfo=ZoneInfo("Europe/Warsaw"))
+
+    # The feed keeps the last 30 days; 31 days ago is just past that limit.
+    month_ago = NOW - timedelta(days=31)
+
+    make_inquiry()
+    make_inquiry(slot, status=Inquiry.Status.CLOSED)
+    make_inquiry(month_ago)
+    # Control: proves the feed is not just always empty.
+    active = make_inquiry(slot)
+
+    response = client.get(reverse("calendar_feed", args=[site_config.calendar_token]))
+
+    assert response.status_code == 200
+    events = list(Calendar.from_ical(response.content).walk("VEVENT"))
+    assert len(events) == 1
+    assert str(events[0]["UID"]).startswith(f"inquiry-{active.pk}@")
+
+
+def test_calendar_feed_has_calendar_name_returns_200(client, site_config):
+    response = client.get(reverse("calendar_feed", args=[site_config.calendar_token]))
+    assert response.status_code == 200
+    calendar = Calendar.from_ical(response.content)
+    assert calendar["x-wr-calname"] == f"Pomiary - {site_config.company_name}"
+
+
+def test_calendar_feed_query_count_returns_200(
+    client, site_config, django_assert_num_queries
+):
+    slot = datetime(2026, 11, 30, 9, 30, tzinfo=ZoneInfo("Europe/Warsaw"))
+
+    make_inquiry(slot)
+    make_inquiry(slot + timedelta(days=1))
+    make_inquiry(slot + timedelta(days=2))
+
+    ScheduleSettings.get_solo()
+    with django_assert_num_queries(3):
+        response = client.get(
+            reverse("calendar_feed", args=[site_config.calendar_token])
+        )
+
+    assert response.status_code == 200
+    events = list(Calendar.from_ical(response.content).walk("VEVENT"))
+    assert len(events) == 3
