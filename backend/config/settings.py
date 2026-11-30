@@ -17,17 +17,13 @@ import environ
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Zmienne środowiskowe. Lokalnie czytamy .env z katalogu głównego repo;
-# w Dockerze podaje je Compose (env_file), a prawdziwe zmienne mają pierwszeństwo.
 env = environ.Env()
 ENV_FILE = BASE_DIR.parent / ".env"
 if ENV_FILE.exists():
     env.read_env(ENV_FILE)
 
-# Bez wartości domyślnej: brak klucza = błąd przy starcie, a nie cichy fallback.
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 
-# Domyślnie False, żeby zapomniana zmienna nie włączyła debugu na produkcji.
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
 
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
@@ -36,18 +32,15 @@ ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
 # Application definition
 
 INSTALLED_APPS = [
-    # Django
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    # Zewnętrzne biblioteki
     "imagekit",
     "rest_framework",
     "solo",
-    # Nasze aplikacje
     "booking",
     "core",
     "portfolio",

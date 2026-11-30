@@ -42,8 +42,6 @@ class ProjectImage(models.Model):
     )
     order = models.PositiveIntegerField("Kolejność", default=0)
 
-    # Wersje WebP generowane automatycznie z `image`. Nie są polami w bazie
-    # (brak migracji), pliki trafiają do media/CACHE/ przy pierwszym użyciu.
     thumb = ImageSpecField(
         source="image",
         processors=[ResizeToFit(800, 800)],
