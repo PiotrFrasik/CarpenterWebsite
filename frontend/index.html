@@ -80,6 +80,7 @@
         </div>
       </div>
       <ul class="gallery" id="gallery"></ul>
+      <p class="visually-hidden" id="gallery-status" role="status"></p>
     </section>
 
     <!-- 3. Services -->
@@ -253,6 +254,31 @@
       <li><a data-link="instagram_url" href="#">Instagram</a></li>
     </ul>
   </footer>
+
+  <!-- Photo viewer for one project. <dialog> gives focus trap, Esc and backdrop for free. -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <button type="button" class="lightbox__button lightbox__close" id="lightbox-close" aria-label="Zamknij podgląd" autofocus>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__image" id="lightbox-image" alt="">
+      <figcaption class="lightbox__caption">
+        <span>
+          <strong class="lightbox__title" id="lightbox-title"></strong>
+          <span class="lightbox__meta" id="lightbox-meta"></span>
+        </span>
+        <span class="lightbox__controls" id="lightbox-controls">
+          <button type="button" class="lightbox__button" id="lightbox-prev" aria-label="Poprzednie zdjęcie">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="lightbox__counter" id="lightbox-counter" aria-live="polite"></span>
+          <button type="button" class="lightbox__button" id="lightbox-next" aria-label="Następne zdjęcie">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </span>
+      </figcaption>
+    </figure>
+  </dialog>
 
   <!-- Floating buttons: WhatsApp (right), call (left, phones only) -->
   <a class="floating floating--whatsapp" data-link="whatsapp" href="#" aria-label="Napisz na WhatsAppie">

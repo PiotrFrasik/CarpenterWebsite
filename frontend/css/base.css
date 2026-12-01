@@ -428,6 +428,178 @@ a:hover {
   color: var(--color-bg);
 }
 
+/* --- Projects: gallery ------------------------------------------------------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+/* The whole card is one button that opens the photo viewer. */
+.project-card__button {
+  display: grid;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-card__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-photo);
+  background: var(--color-tint);
+}
+
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card__media img {
+    transition: transform 0.4s ease;
+  }
+
+  .project-card__button:hover .project-card__media img {
+    transform: scale(1.03);
+  }
+}
+
+.project-card__count {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.project-card__text {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.project-card__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.project-card__meta {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+/* --- Photo viewer (dark in every theme, so photos look their best) ---------- */
+html:has(.lightbox[open]) {
+  overflow: hidden; /* the page behind does not scroll */
+}
+
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 4.5rem clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem);
+  border: 0;
+  background: rgb(16 16 16 / 0.94);
+  color: #ffffff;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+/* As wide as the photo, so the caption sits right under it. */
+.lightbox__figure {
+  display: grid;
+  gap: 1rem;
+  max-width: min(100%, 72rem);
+}
+
+.lightbox__image {
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 11rem);
+  border-radius: var(--radius-photo);
+  touch-action: pan-y; /* horizontal swipes go to our script */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.lightbox__title {
+  display: block;
+  font-size: 1.125rem;
+}
+
+.lightbox__meta {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightbox__counter {
+  min-width: 3.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #161616;
+  cursor: pointer;
+}
+
+.lightbox__button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lightbox__button:focus-visible {
+  outline-color: #ffffff;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
 /* --- Services -------------------------------------------------------------- */
 /* Default: rows with lines between them, price on the right on wider screens. */
 .services {

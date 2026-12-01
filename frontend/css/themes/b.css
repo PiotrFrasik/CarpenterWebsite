@@ -95,6 +95,28 @@
   aspect-ratio: 16 / 9;
 }
 
+/* Gallery: white cards (photo + text), 3 per row on wide screens. */
+[data-theme="b"] .gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+[data-theme="b"] .project-card__button {
+  padding: 0.625rem 0.625rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(34 38 42 / 0.06);
+}
+
+[data-theme="b"] .project-card__text {
+  padding-inline: 0.75rem;
+}
+
+[data-theme="b"] .project-card__count {
+  background: var(--color-tint);
+  color: var(--color-accent-dark);
+}
+
 /* Services: a grid of cards on a white panel. */
 [data-theme="b"] .services {
   display: grid;
