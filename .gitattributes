@@ -1,0 +1,3 @@
+# Text files use LF everywhere (Windows, Docker, Linux VPS).
+# Binary files (fonts, images) are detected automatically and left as they are.
+* text=auto eol=lf
