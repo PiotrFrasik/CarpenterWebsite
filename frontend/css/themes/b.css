@@ -55,9 +55,9 @@
   --radius-card: 28px;
   --radius-panel: 40px;
   --radius-photo: 20px;
-  --radius-button: 999px;
+  --radius-button: 8px; /* buttons, filters, slot hours */
   --radius-field: 14px;
-  --radius-pill: 999px;
+  --radius-pill: 999px; /* labels only (eyebrow, price, photo count) */
 }
 
 /* --- Layout variants ------------------------------------------------------ */

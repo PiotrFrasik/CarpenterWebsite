@@ -209,10 +209,17 @@
           <span class="field__hint" id="attachment-hint">JPG, PNG lub PDF, do 5 MB.</span>
         </label>
 
-        <fieldset class="slots">
-          <legend class="field__label">Termin pomiaru</legend>
-          <div class="slots__days" id="slot-days" role="group" aria-label="Dzień pomiaru"></div>
-          <div class="slots__hours" id="slot-hours" role="group" aria-label="Godzina pomiaru"></div>
+        <!-- Free slots from GET /api/slots/. Picking one is optional. -->
+        <fieldset class="slots" id="slots">
+          <legend class="field__label">Termin bezpłatnego pomiaru</legend>
+          <p class="field__hint">Wybierz dzień i godzinę albo zostaw puste, a ustalimy termin przez telefon.</p>
+          <p class="slots__message" id="slot-message" hidden></p>
+          <div class="slots__days" id="slot-days" role="radiogroup" aria-label="Dzień pomiaru"></div>
+          <div class="slots__hours" id="slot-hours" role="radiogroup" aria-label="Godzina pomiaru"></div>
+          <div class="slots__summary">
+            <p id="slot-summary" aria-live="polite">Nie wybrano terminu.</p>
+            <button type="button" class="text-button" id="slot-clear" hidden>Usuń wybór</button>
+          </div>
           <input type="hidden" name="slot_start" id="slot-start">
         </fieldset>
 

@@ -3,6 +3,7 @@
 // the rest of the page still works.
 import { api } from "./api.js";
 import { renderGallery } from "./sections/gallery.js";
+import { initInquiryForm } from "./sections/inquiry-form.js";
 import { hideReviews, renderReviews } from "./sections/reviews.js";
 import { renderServices } from "./sections/services.js";
 import { renderSiteConfig } from "./sections/site-config.js";
@@ -16,6 +17,7 @@ const sections = {
   },
   gallery: async () => renderGallery(await api.getProjects()),
   services: async () => renderServices(await api.getServices()),
+  "inquiry form": () => initInquiryForm(),
   // Google can be down or slow: then the reviews section simply disappears.
   reviews: async () => {
     try {

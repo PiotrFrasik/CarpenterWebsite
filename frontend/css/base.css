@@ -11,6 +11,9 @@
   --gutter: 1.25rem;
   --section-space: clamp(4rem, 9vw, 7rem);
   --header-height: 7rem; /* two rows on phones: logo + links */
+
+  /* Form errors; a theme may override it. Passes WCAG AA on light backgrounds. */
+  --color-error: #b3261e;
 }
 
 @media (min-width: 60em) {
@@ -417,7 +420,7 @@ a:hover {
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: var(--line-width) solid var(--color-line);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   background: transparent;
   color: var(--color-muted);
   font-weight: 500;
@@ -763,7 +766,7 @@ html:has(.lightbox[open]) {
   height: 2.75rem;
   padding: 0;
   border: var(--line-width) solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   background: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
@@ -933,6 +936,18 @@ html:has(.lightbox[open]) {
   outline-offset: 1px;
 }
 
+.field__error {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* --- Slot picker ------------------------------------------------------------- */
 .slots {
   display: grid;
   gap: 0.75rem;
@@ -943,8 +958,117 @@ html:has(.lightbox[open]) {
 }
 
 .slots legend {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
   padding: 0;
+}
+
+.slots__message {
+  color: var(--color-muted);
+}
+
+/* Days: one row that scrolls sideways on phones. */
+.slots__days {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.125rem; /* room for the focus outline */
+  scrollbar-width: thin;
+}
+
+.slots__hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-inline: 0.125rem;
+}
+
+/* A radio button that looks like a pill: the real input is invisible but
+   still there, so keyboard (arrows) and screen readers work as usual. */
+.slot {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.slot__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slot__label {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: var(--line-width) solid var(--color-border-strong);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.slot--day .slot__label {
+  min-width: 4.25rem;
+}
+
+.slot--time .slot__label {
+  min-width: 5rem;
+  border-radius: var(--radius-button);
+}
+
+.slot__weekday {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.slot__input:hover + .slot__label {
+  border-color: var(--color-text);
+}
+
+.slot__input:checked + .slot__label {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.slot__input:focus-visible + .slot__label {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* No free slot that day: crossed out and not clickable. */
+.slot__input:disabled {
+  cursor: not-allowed;
+}
+
+.slot__input:disabled + .slot__label {
+  border-style: dashed;
+  border-color: var(--color-line);
+  background: transparent;
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.slots__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  font-weight: 600;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .checkbox {
@@ -979,8 +1103,31 @@ html:has(.lightbox[open]) {
   gap: 1rem 1.5rem;
 }
 
-.form__status {
-  color: var(--color-muted);
+.form__status:empty {
+  display: none;
+}
+
+.form__status--success,
+.form__status--error {
+  flex-basis: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-field);
+  font-weight: 600;
+}
+
+.form__status--success {
+  background: var(--color-tint);
+  color: var(--color-accent-dark);
+}
+
+.form__status--error {
+  background: color-mix(in srgb, var(--color-error) 10%, var(--color-surface));
+  color: var(--color-error);
+}
+
+.form .button:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 /* --- Contact --------------------------------------------------------------- */
