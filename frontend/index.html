@@ -18,6 +18,16 @@
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>
 
+  <!-- Demo site only (site-config.demo_mode): says the content is made up
+       and lets visitors switch between the 5 themes. -->
+  <div class="demo-bar" id="demo-bar" hidden>
+    <p class="demo-bar__note">Strona demonstracyjna: firma, zdjęcia i opinie są przykładowe.</p>
+    <div class="demo-bar__themes" role="group" aria-labelledby="demo-bar-label">
+      <span id="demo-bar-label">Motyw:</span>
+      <div class="demo-bar__list" id="demo-themes"></div>
+    </div>
+  </div>
+
   <!--
     Hooks filled by JS from GET /api/site-config/:
     data-field="<field>"  -> text of the element

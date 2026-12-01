@@ -168,6 +168,69 @@ a:hover {
   top: 0.75rem;
 }
 
+/* --- Demo bar --------------------------------------------------------------- */
+/* Demo site only. Its own fixed look, the same in every theme, so it reads as
+   "around" the page and not as part of the design being shown. */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.5rem max(var(--gutter), (100% - var(--content-width)) / 2);
+  background: #111111;
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.demo-bar__themes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Phones: the theme buttons scroll sideways instead of wrapping. */
+.demo-bar__list {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.125rem;
+  scrollbar-width: none;
+}
+
+.demo-bar__theme {
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.demo-bar__theme:hover {
+  border-color: #f5f5f5;
+}
+
+.demo-bar__theme[aria-pressed="true"] {
+  border-color: #f5f5f5;
+  background: #f5f5f5;
+  color: #111111;
+  font-weight: 600;
+}
+
+.demo-bar :focus-visible {
+  outline: 2px solid #f5f5f5;
+  outline-offset: 2px;
+}
+
 /* --- Buttons --------------------------------------------------------------- */
 .button {
   display: inline-flex;

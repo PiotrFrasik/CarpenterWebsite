@@ -2,27 +2,23 @@
 // Sections load in parallel and fail on their own: if one request breaks,
 // the rest of the page still works.
 import { api } from "./api.js";
+import { initDemoSwitcher } from "./sections/demo-switcher.js";
 import { renderGallery } from "./sections/gallery.js";
 import { initInquiryForm } from "./sections/inquiry-form.js";
 import { hideReviews, renderReviews } from "./sections/reviews.js";
 import { renderServices } from "./sections/services.js";
 import { renderSiteConfig } from "./sections/site-config.js";
-
-const THEMES = ["b", "c", "d", "e", "g"];
-
-// Theme picked in the admin (SiteConfig.theme) -> <html data-theme="b">.
-// Only on the demo site (demo_mode) can ?motyw=c in the address preview
-// another theme; a real client's site always uses its own.
-function pickTheme(config) {
-  const fromUrl = new URLSearchParams(window.location.search).get("motyw");
-  return config.demo_mode && THEMES.includes(fromUrl) ? fromUrl : config.theme;
-}
+import { applyTheme, pickTheme } from "./theme.js";
 
 const sections = {
   "site config": async () => {
     const config = await api.getSiteConfig();
-    document.documentElement.dataset.theme = pickTheme(config);
+    const theme = pickTheme(config);
+    applyTheme(theme);
     renderSiteConfig(config);
+    if (config.demo_mode) {
+      initDemoSwitcher(theme);
+    }
   },
   gallery: async () => renderGallery(await api.getProjects()),
   services: async () => renderServices(await api.getServices()),
