@@ -1,0 +1,205 @@
+/*
+  Theme G – Plakatowy (editorial family, poster style).
+  Uppercase condensed headings (Anton), dark green accent, square corners,
+  thick dark lines, huge title with a tall photo next to it,
+  gallery in rows of 3 + 2, green reviews band, black footer.
+*/
+
+/*
+  Anton (headings, one weight: 400, SIL OFL: fonts/Anton-OFL.txt), files from
+  @fontsource/anton 5.3.0. Downloaded only when theme G is active. Inter
+  (text) is shared with theme C and declared in css/fonts.css.
+  latin-ext holds the Polish letters (ą, ę, ł, ś, ż...).
+*/
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../fonts/anton-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../fonts/anton-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+[data-theme="g"] {
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Anton", "Arial Narrow", Impact, var(--font-body);
+  --heading-weight: 400; /* Anton has only one weight */
+  --heading-tracking: 0.01em;
+  --heading-case: uppercase;
+
+  --color-bg: #f3f1ec;
+  --color-surface: #f3f1ec;
+  --color-text: #111111;
+  --color-muted: #5c5c5c;
+  --color-accent: #1f5c3a;
+  --color-accent-dark: #164a2e;
+  --color-on-accent: #f3f1ec;
+  --color-tint: #e8e5dd;
+  --color-line: #111111;
+  --color-border-strong: #111111;
+  --color-stars: #1f5c3a;
+  --color-footer-bg: #111111;
+  --color-footer-text: #f3f1ec;
+
+  --line-width: 1.5px;
+  --radius-card: 0;
+  --radius-panel: 0;
+  --radius-photo: 0;
+  --radius-button: 0;
+  --radius-field: 0;
+  --radius-pill: 0;
+
+  /* Never fake a bold Anton: it has one weight only. */
+  font-synthesis-weight: none;
+}
+
+/* Everything set in Anton uses its only weight. */
+[data-theme="g"] :is(.nav__logo, .trust dd, .reviews__rating),
+[data-theme="g"] .steps__item::before {
+  font-weight: 400;
+}
+
+[data-theme="g"] :is(h1, h2, h3) {
+  line-height: 0.95;
+}
+
+[data-theme="g"] h2 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+[data-theme="g"] .nav__logo {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Poster-style buttons: uppercase with a little spacing. */
+[data-theme="g"] .button {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Sections: thick lines between them ------------------------------------- */
+
+[data-theme="g"] .section {
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+[data-theme="g"] .section--tinted {
+  background: transparent;
+}
+
+/* --- Hero: huge title, tall photo next to it ------------------------------------ */
+
+[data-theme="g"] .hero h1 {
+  max-width: none;
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  line-height: 0.9;
+}
+
+[data-theme="g"] .hero__media img {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 60em) {
+  [data-theme="g"] .hero:has(.hero__media:not([hidden])) {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+  }
+
+  [data-theme="g"] .hero__media img {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+[data-theme="g"] .trust {
+  justify-self: stretch;
+}
+
+[data-theme="g"] .trust dd {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+/* --- Gallery: rows of 3 small cards, then 2 wide ones -------------------------- */
+
+[data-theme="g"] .gallery {
+  gap: 2.5rem 1.25rem;
+}
+
+[data-theme="g"] .project-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+[data-theme="g"] .project-card__text {
+  padding-top: 0.75rem;
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+/* ":nth-child(... of :not([hidden]))" counts only cards left by the filter.
+   Older browsers skip this block and show the base grid. */
+@media (min-width: 48em) {
+  [data-theme="g"] .gallery {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  [data-theme="g"] .project-card {
+    grid-column: span 2;
+  }
+
+  [data-theme="g"] .project-card:nth-child(5n + 4 of :not([hidden])),
+  [data-theme="g"] .project-card:nth-child(5n of :not([hidden])) {
+    grid-column: span 3;
+  }
+
+  [data-theme="g"] .project-card:nth-child(5n + 4 of :not([hidden])) .project-card__media,
+  [data-theme="g"] .project-card:nth-child(5n of :not([hidden])) .project-card__media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* --- Services: rows with thick lines, price in the accent colour ------------------ */
+
+[data-theme="g"] .services__name {
+  font-size: 1.75rem;
+}
+
+[data-theme="g"] .services__price {
+  color: var(--color-accent);
+}
+
+/* --- Reviews: green band with light text ---------------------------------------- */
+/* Colours are swapped only inside the band, so every component keeps working. */
+[data-theme="g"] .reviews {
+  --color-text: #f3f1ec;
+  --color-muted: rgb(243 241 236 / 0.85);
+  --color-accent: #f3f1ec;
+  --color-accent-dark: #f3f1ec;
+  --color-on-accent: #1f5c3a;
+  --color-stars: #f3f1ec;
+  --color-surface: #1f5c3a;
+  --color-tint: #2a6e48;
+  --color-line: rgb(243 241 236 / 0.4);
+  --color-border-strong: #f3f1ec;
+
+  background: #1f5c3a;
+  color: var(--color-text);
+}
+
+[data-theme="g"] .review {
+  border: var(--line-width) solid var(--color-line);
+}
