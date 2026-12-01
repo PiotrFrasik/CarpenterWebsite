@@ -45,9 +45,10 @@
           <a class="button button--link" href="#realizacje">Zobacz realizacje</a>
         </div>
         <dl class="trust">
+          <!-- Filled from GET /api/reviews/ (rating and count). -->
           <div class="trust__item" id="trust-rating" hidden>
-            <dt>Ocena w Google</dt>
-            <dd><span data-field="rating"></span> · <span data-field="reviews_count"></span></dd>
+            <dt id="trust-rating-label">Opinie w Google</dt>
+            <dd id="trust-rating-value"></dd>
           </div>
           <div class="trust__item" id="trust-projects" hidden>
             <dt>Realizacje</dt>
@@ -134,16 +135,28 @@
     <!-- 6. Reviews (hidden until there is at least one review) -->
     <section id="opinie" class="section section--tinted reviews" aria-labelledby="reviews-title" hidden>
       <div class="section__head">
-        <div>
+        <div class="reviews__heading">
           <h2 id="reviews-title">Opinie klientów</h2>
           <p class="reviews__summary" id="reviews-summary"></p>
         </div>
-        <div class="reviews__controls">
-          <button type="button" class="icon-button" id="reviews-pause" aria-pressed="false">Zatrzymaj przewijanie</button>
+        <div class="reviews__actions">
+          <div class="reviews__controls" id="reviews-controls">
+            <button type="button" class="round-button" id="reviews-prev" aria-label="Poprzednie opinie">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="round-button" id="reviews-pause" aria-pressed="false" aria-label="Wstrzymaj automatyczne przewijanie">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+            </button>
+            <button type="button" class="round-button" id="reviews-next" aria-label="Następne opinie">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
           <a class="button button--link" id="reviews-google-link" href="#">Wszystkie opinie w Google</a>
         </div>
       </div>
-      <ul class="reviews__track" id="reviews-list"></ul>
+      <!-- tabindex: the list scrolls sideways, so keyboard users must be able to focus it. -->
+      <ul class="reviews__track" id="reviews-list" tabindex="0" aria-label="Opinie z Google"></ul>
       <p class="muted reviews__note">Opinie pochodzą z profilu firmy w Google.</p>
     </section>
 

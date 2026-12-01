@@ -26,6 +26,14 @@ export function pluralize(count, one, few, many) {
   return many;
 }
 
+// 4.9 -> "4,9" (Polish decimal comma, always one decimal place).
+export function formatRating(value) {
+  return Number(value).toLocaleString("pl-PL", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
+
 // Link that opens WhatsApp with a ready message to the carpenter.
 export function whatsappUrl(number, message = "") {
   const text = message ? `?text=${encodeURIComponent(message)}` : "";

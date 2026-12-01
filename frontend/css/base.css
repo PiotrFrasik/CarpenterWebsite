@@ -374,13 +374,20 @@ a:hover {
   }
 }
 
-/* Trust bar: value large, label below it. */
+/* Trust bar: value large, label below it. Phones: 2 columns, wider: one row. */
 .trust {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1.25rem clamp(1.5rem, 5vw, 2.5rem);
   padding-top: 1.5rem;
   border-top: var(--line-width) solid var(--color-line);
+}
+
+@media (min-width: 40em) {
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }
 
 .trust__item {
@@ -705,6 +712,147 @@ html:has(.lightbox[open]) {
     grid-template-columns: 1fr 1.1fr;
     gap: 4rem;
   }
+}
+
+/* --- Reviews --------------------------------------------------------------- */
+.stars {
+  color: var(--color-stars);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.stars__empty {
+  color: color-mix(in srgb, var(--color-muted) 35%, transparent);
+}
+
+.reviews__heading {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reviews__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  color: var(--color-muted);
+}
+
+.reviews__rating {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  color: var(--color-text);
+}
+
+.reviews__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.reviews__controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.round-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--line-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.round-button:hover {
+  border-color: var(--color-text);
+}
+
+.round-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Pause button shows "pause" while running and "play" while paused. */
+#reviews-pause[aria-pressed="false"] .icon-play,
+#reviews-pause[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
+/* Sideways list: swipe, trackpad or arrow keys; snaps to the start of a card. */
+.reviews__track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 0.25rem; /* room for the focus outline */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reviews__track::-webkit-scrollbar {
+  display: none;
+}
+
+.review {
+  display: flex;
+  flex: 0 0 min(22rem, 85%);
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  scroll-snap-align: start;
+}
+
+/* Long reviews are cut to 6 lines on screen (screen readers still get all of it). */
+.review__text p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+}
+
+.review__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto; /* author always at the bottom of the card */
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.review__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-tint);
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}
+
+.review__name {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.review__meta {
+  display: block;
+}
+
+.reviews__note {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
 }
 
 /* --- Inquiry form ------------------------------------------------------------ */
