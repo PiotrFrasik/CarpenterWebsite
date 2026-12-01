@@ -94,3 +94,33 @@
 [data-theme="b"] .hero__media img {
   aspect-ratio: 16 / 9;
 }
+
+/* Services: a grid of cards on a white panel. */
+[data-theme="b"] .services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); /* max 3 columns */
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+[data-theme="b"] .services__item {
+  grid-template-columns: 1fr;
+  align-content: start;
+  padding: 1.75rem;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+}
+
+[data-theme="b"] .services__price {
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: start;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-tint);
+}

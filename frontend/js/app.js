@@ -1,11 +1,22 @@
-// Entry point: loads the shared data and starts the page sections.
-// Section modules (gallery, reviews, form...) come in the next commits.
+// Entry point: loads data and starts every page section.
+// Sections load in parallel and fail on their own: if one request breaks,
+// the rest of the page still works.
 import { api } from "./api.js";
+import { renderServices } from "./sections/services.js";
+import { renderSiteConfig } from "./sections/site-config.js";
 
-async function start() {
-  const siteConfig = await api.getSiteConfig();
-  // Theme picked in the admin (SiteConfig.theme) -> <html data-theme="b">.
-  document.documentElement.dataset.theme = siteConfig.theme;
-}
+const sections = {
+  "site config": async () => {
+    const config = await api.getSiteConfig();
+    // Theme picked in the admin (SiteConfig.theme) -> <html data-theme="b">.
+    document.documentElement.dataset.theme = config.theme;
+    renderSiteConfig(config);
+  },
+  services: async () => renderServices(await api.getServices()),
+};
 
-start().catch((error) => console.error("Page failed to start:", error));
+await Promise.all(
+  Object.entries(sections).map(([name, start]) =>
+    start().catch((error) => console.error(`Section "${name}" failed:`, error)),
+  ),
+);

@@ -378,7 +378,7 @@ a:hover {
 .trust {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem 2.5rem;
+  gap: 1.25rem clamp(1.5rem, 5vw, 2.5rem);
   padding-top: 1.5rem;
   border-top: var(--line-width) solid var(--color-line);
 }
@@ -395,7 +395,7 @@ a:hover {
 
 .trust dd {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
   font-weight: 700;
 }
 
@@ -426,6 +426,47 @@ a:hover {
   border-color: var(--color-text);
   background: var(--color-text);
   color: var(--color-bg);
+}
+
+/* --- Services -------------------------------------------------------------- */
+/* Default: rows with lines between them, price on the right on wider screens. */
+.services {
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+.services__item {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.5rem;
+  border-bottom: var(--line-width) solid var(--color-line);
+}
+
+.services__name {
+  font-size: 1.25rem;
+}
+
+.services__description {
+  color: var(--color-muted);
+  white-space: pre-line; /* keep line breaks typed in the admin */
+}
+
+.services__price {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+}
+
+@media (min-width: 40em) {
+  :where(.services__item) {
+    grid-template-columns: 1fr auto;
+  }
+
+  :where(.services__price) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    white-space: nowrap;
+  }
 }
 
 /* --- How I work ------------------------------------------------------------ */
@@ -474,6 +515,10 @@ a:hover {
   display: grid;
   gap: 1rem;
   font-size: 1.1875rem;
+}
+
+.about__body p {
+  white-space: pre-line; /* single line breaks from the admin stay */
 }
 
 .about__media img {
