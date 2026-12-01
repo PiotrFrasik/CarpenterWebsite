@@ -1,0 +1,256 @@
+/*
+  Theme C – Edytorski (editorial family).
+  Paper colours, blue accent, square corners, thick dark lines,
+  huge headings, numbered sections (01)–(07), services as a table,
+  asymmetric gallery and a dark reviews band.
+*/
+
+/*
+  Bricolage Grotesque (headings, weight 200-800) and Inter (text, 100-900),
+  variable fonts under SIL OFL (fonts/*-OFL.txt), files from
+  @fontsource-variable 5.3.0. Downloaded only when theme C is active.
+  latin-ext holds the Polish letters (ą, ę, ł, ś, ż...).
+*/
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../../fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../../fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+[data-theme="c"] {
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Bricolage Grotesque", var(--font-body);
+  --heading-weight: 800;
+  --heading-tracking: -0.03em;
+  --heading-case: none;
+
+  --color-bg: #efe9df;
+  --color-surface: #f7f3ec; /* "paper" */
+  --color-text: #1e1b16;
+  --color-muted: #5a544b;
+  --color-accent: #2440b8;
+  --color-accent-dark: #1b3190;
+  --color-on-accent: #ffffff;
+  --color-tint: #f7f3ec;
+  --color-line: #1e1b16;
+  --color-border-strong: #1e1b16;
+  --color-stars: #2440b8;
+  --color-footer-bg: #1e1b16;
+  --color-footer-text: #efe9df;
+
+  --line-width: 1.5px;
+  --radius-card: 0;
+  --radius-panel: 0;
+  --radius-photo: 0;
+  --radius-button: 0;
+  --radius-field: 0;
+  --radius-pill: 0;
+}
+
+/* --- Sections: lines between them, numbered (01)–(07) ----------------------- */
+
+[data-theme="c"] .section {
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+[data-theme="c"] .section--tinted {
+  background: transparent;
+}
+
+/* Hidden sections (no reviews, no projects) are not counted. */
+[data-theme="c"] main {
+  counter-reset: section;
+}
+
+[data-theme="c"] main > section:not(.hero) {
+  counter-increment: section;
+}
+
+[data-theme="c"] main > section:not(.hero, .about) h2::before,
+[data-theme="c"] .about .eyebrow::before {
+  content: "(" counter(section, decimal-leading-zero) ")";
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+[data-theme="c"] main > section:not(.hero, .about) h2::before {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+[data-theme="c"] .about .eyebrow::before {
+  margin-right: 0.75rem;
+}
+
+[data-theme="c"] h2 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+/* --- Hero: huge title, wide photo below -------------------------------------- */
+
+[data-theme="c"] .hero {
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+[data-theme="c"] .hero h1 {
+  max-width: none;
+  font-size: clamp(3.25rem, 10.5vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+[data-theme="c"] .hero__media img {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 48em) {
+  [data-theme="c"] .hero__media img {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* Trust bar: a full-width line above, like a table rule. */
+[data-theme="c"] .trust {
+  justify-self: stretch;
+}
+
+[data-theme="c"] .trust dd {
+  font-weight: 800;
+}
+
+/* --- Gallery: asymmetric rows (wide + narrow, then narrow + wide) ----------- */
+
+[data-theme="c"] .gallery {
+  gap: 3rem 1.5rem;
+}
+
+[data-theme="c"] .project-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+[data-theme="c"] .project-card__text {
+  padding-top: 0.75rem;
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+/* ":nth-child(... of :not([hidden]))" counts only cards left by the filter.
+   Older browsers skip this block and show a simple 2-column grid. */
+@media (min-width: 48em) {
+  [data-theme="c"] .gallery {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  [data-theme="c"] .project-card {
+    grid-column: span 6;
+  }
+
+  [data-theme="c"] .project-card:nth-child(4n + 1 of :not([hidden])),
+  [data-theme="c"] .project-card:nth-child(4n of :not([hidden])) {
+    grid-column: span 7;
+  }
+
+  [data-theme="c"] .project-card:nth-child(4n + 2 of :not([hidden])),
+  [data-theme="c"] .project-card:nth-child(4n + 3 of :not([hidden])) {
+    grid-column: span 5;
+  }
+
+  [data-theme="c"] .project-card:nth-child(4n + 2 of :not([hidden])) {
+    margin-top: 5rem; /* staggered, like a magazine layout */
+  }
+}
+
+/* --- Services: a table (name | description | price) -------------------------- */
+
+[data-theme="c"] .services__name {
+  font-size: 1.5rem;
+}
+
+[data-theme="c"] .services__price {
+  color: var(--color-accent);
+}
+
+@media (min-width: 48em) {
+  [data-theme="c"] .services__item {
+    grid-template-columns: minmax(14rem, 1fr) 2fr minmax(10rem, auto);
+    align-items: baseline;
+  }
+
+  [data-theme="c"] .services__name,
+  [data-theme="c"] .services__description,
+  [data-theme="c"] .services__price {
+    grid-row: 1;
+  }
+
+  [data-theme="c"] .services__description {
+    grid-column: 2;
+  }
+
+  [data-theme="c"] .services__price {
+    grid-column: 3;
+    text-align: right;
+  }
+}
+
+/* --- Reviews: dark band with a light blue accent ------------------------------ */
+/* Colours are swapped only inside the band, so every component keeps working. */
+[data-theme="c"] .reviews {
+  --color-text: #efe9df;
+  --color-muted: #b9b1a4;
+  --color-accent: #8fa2f0;
+  --color-accent-dark: #8fa2f0;
+  --color-stars: #8fa2f0;
+  --color-surface: #1e1b16;
+  --color-tint: #2b2721;
+  --color-line: rgb(239 233 223 / 0.35);
+  --color-border-strong: #efe9df;
+
+  background: #1e1b16;
+  color: var(--color-text);
+}
+
+[data-theme="c"] .review {
+  border: var(--line-width) solid var(--color-line);
+}
