@@ -1,0 +1,718 @@
+/*
+  Layout and components shared by all themes. Mobile-first.
+  Colours, fonts and radii come only from variables set by the active theme
+  (css/themes/<x>.css, under [data-theme="x"]). Layout rules that themes may
+  change are wrapped in :where() so a theme can override them easily.
+*/
+
+/* --- Layout tokens (the same for every theme) --------------------------- */
+:root {
+  --content-width: 75rem;
+  --gutter: 1.25rem;
+  --section-space: clamp(4rem, 9vw, 7rem);
+  --header-height: 7rem; /* two rows on phones: logo + links */
+}
+
+@media (min-width: 60em) {
+  :root {
+    --header-height: 4.75rem;
+  }
+}
+
+/* --- Reset ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Components set their own display, so hidden must always win. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-height); /* anchors land below the sticky header */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Typography ---------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-case);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--color-accent-dark);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--gutter);
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-button);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* --- Buttons --------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: var(--line-width) solid transparent;
+  border-radius: var(--radius-button);
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.button--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button--primary:hover {
+  background: var(--color-accent-dark);
+  color: var(--color-on-accent);
+}
+
+.button--outline {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.button--outline:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.button--link {
+  padding-inline: 0;
+  color: var(--color-text);
+}
+
+.button--link::after {
+  content: "→";
+  transition: transform 0.15s;
+}
+
+.button--link:hover::after {
+  transform: translateX(0.25rem);
+}
+
+/* --- Page sections --------------------------------------------------------- */
+/* Full-width backgrounds, content centred: side padding grows on wide screens. */
+.hero,
+.section,
+.site-footer {
+  padding-inline: max(var(--gutter), (100% - var(--content-width)) / 2);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--tinted {
+  background: var(--color-tint);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section__intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+}
+
+/* --- Header ---------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: var(--line-width) solid var(--color-line);
+  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: 0.625rem var(--gutter);
+}
+
+/* Long company names wrap to a second line instead of being cut off. */
+.nav__logo {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+@media (min-width: 60em) {
+  .nav__logo {
+    font-size: 1.125rem;
+  }
+}
+
+.nav__cta {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+
+/* Phones: links in a second row that scrolls sideways. */
+.nav__links {
+  order: 3;
+  display: flex;
+  gap: 1.25rem;
+  width: 100%;
+  overflow-x: auto;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  scrollbar-width: none;
+}
+
+.nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__links a:hover {
+  color: var(--color-accent);
+}
+
+@media (min-width: 60em) {
+  .nav__links {
+    order: 0;
+    width: auto;
+    gap: 1.75rem;
+  }
+}
+
+/* --- Hero ------------------------------------------------------------------ */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 8vw, 6rem) var(--section-space);
+}
+
+.hero__text {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.hero h1 {
+  max-width: 18ch;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  color: var(--color-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.hero__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-photo);
+  object-fit: cover;
+}
+
+@media (min-width: 60em) {
+  :where(.hero:has(.hero__media:not([hidden]))) {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+}
+
+/* Trust bar: value large, label below it. */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding-top: 1.5rem;
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+.trust__item {
+  display: flex;
+  flex-direction: column-reverse; /* screen readers still read dt first */
+}
+
+.trust dt {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.trust dd {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* --- Projects: filters ------------------------------------------------------ */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filters__button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filters__button:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.filters__button[aria-pressed="true"] {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* --- How I work ------------------------------------------------------------ */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+  counter-reset: step;
+}
+
+.steps__item {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  counter-increment: step;
+}
+
+.steps__item::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.steps__item p {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+/* --- About ----------------------------------------------------------------- */
+.about {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.about__text {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  max-width: 38rem;
+}
+
+.about__body {
+  display: grid;
+  gap: 1rem;
+  font-size: 1.1875rem;
+}
+
+.about__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-photo);
+  object-fit: cover;
+}
+
+@media (min-width: 60em) {
+  :where(.about:has(.about__media:not([hidden]))) {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
+
+/* --- Inquiry form ------------------------------------------------------------ */
+.inquiry {
+  display: grid;
+  gap: 1rem;
+}
+
+.inquiry .section__intro .button {
+  justify-self: start;
+}
+
+@media (min-width: 60em) {
+  .inquiry {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    gap: 4rem;
+  }
+
+  .inquiry .section__intro {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    margin-bottom: 0;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.field__hint {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: var(--line-width) solid var(--color-border-strong);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  font-size: 1rem; /* 16px+ stops iOS from zooming into the field */
+}
+
+.field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.field input[type="file"] {
+  padding: 0.625rem;
+  border-style: dashed;
+  color: var(--color-muted);
+}
+
+.field :is(input, select, textarea):focus-visible {
+  border-color: var(--color-accent);
+  outline-offset: 1px;
+}
+
+.slots {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.slots legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+.checkbox input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--color-accent);
+}
+
+/* Honeypot: off screen for people, still in the form for bots. */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.form__status {
+  color: var(--color-muted);
+}
+
+/* --- Contact --------------------------------------------------------------- */
+.contact {
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+.contact__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin-block: 2.5rem;
+}
+
+.contact__list dt {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.contact__list dd {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.contact__list a {
+  color: var(--color-text);
+}
+
+/* --- Footer ---------------------------------------------------------------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2rem 6.5rem; /* bottom room for the floating buttons */
+  background: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  font-size: 0.875rem;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+@media (min-width: 60em) {
+  .site-footer {
+    padding-bottom: 2rem;
+  }
+}
+
+/* --- Floating buttons ------------------------------------------------------ */
+.floating {
+  position: fixed;
+  bottom: 1.25rem;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+
+.floating svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+/* WhatsApp brand colours (SPEC), the same in every theme. */
+.floating--whatsapp {
+  right: 1.25rem;
+  background: #25d366;
+  color: #0b3b1e;
+}
+
+.floating--whatsapp:hover {
+  color: #0b3b1e;
+}
+
+.floating--call {
+  left: 1.25rem;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.floating--call:hover {
+  color: var(--color-on-accent);
+}
+
+@media (min-width: 60em) {
+  .floating--call {
+    display: none;
+  }
+}
