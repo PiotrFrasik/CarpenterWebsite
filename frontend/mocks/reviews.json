@@ -1,0 +1,56 @@
+{
+  "rating": 4.9,
+  "count": 37,
+  "google_url": "https://www.google.com/maps",
+  "reviews": [
+    {
+      "author": "Anna K.",
+      "author_url": "https://www.google.com/maps",
+      "rating": 5,
+      "text": "Kuchnia wyszła dokładnie tak, jak sobie wymarzyliśmy. Pan Jan doradził przy wyborze frontów i zmieścił się w terminie.",
+      "relative_time": "2 tygodnie temu"
+    },
+    {
+      "author": "Marek W.",
+      "author_url": "https://www.google.com/maps",
+      "rating": 5,
+      "text": "Schody z jesionu robią wrażenie na każdym gościu. Solidna robota, czysto po montażu.",
+      "relative_time": "miesiąc temu"
+    },
+    {
+      "author": "Katarzyna Z.",
+      "author_url": "https://www.google.com/maps",
+      "rating": 5,
+      "text": "Garderoba pod skosem, z którą inni nie chcieli się zmierzyć. Wszystko wykorzystane co do centymetra, drzwi chodzą lekko, a szuflady mają cichy domyk. Do tego bardzo dobry kontakt na każdym etapie: od pomiaru, przez projekt, aż po montaż. Polecam każdemu, kto ma nietypowe wnętrze i szuka kogoś, kto podejdzie do tematu z głową.",
+      "relative_time": "2 miesiące temu"
+    },
+    {
+      "author": "Tomasz P.",
+      "author_url": "https://www.google.com/maps",
+      "rating": 4,
+      "text": "Bardzo ładny stół, montaż przesunął się o tydzień, ale zostaliśmy o tym uprzedzeni.",
+      "relative_time": "3 miesiące temu"
+    },
+    {
+      "author": "Ewa S.",
+      "author_url": "https://www.google.com/maps",
+      "rating": 5,
+      "text": "",
+      "relative_time": "4 miesiące temu"
+    },
+    {
+      "author": "Piotr L.",
+      "author_url": "https://www.google.com/maps",
+      "rating": 5,
+      "text": "Druga kuchnia od tego stolarza, tym razem do domu na wsi. Jakość bez zmian, czyli świetna.",
+      "relative_time": "pół roku temu"
+    },
+    {
+      "author": "Joanna M.",
+      "author_url": "https://www.google.com/maps",
+      "rating": 5,
+      "text": "Szafa przesuwna w przedpokoju, wykonana szybko i porządnie. Fachowe doradztwo.",
+      "relative_time": "rok temu"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Kuchnie na wymiar",
+    "description": "Zabudowy co do milimetra, z wyspą lub bez.",
+    "price_from": "od 2 500 zł / mb"
+  },
+  {
+    "name": "Szafy i garderoby",
+    "description": "Przesuwne, wnękowe i pod skosami.",
+    "price_from": "od 1 800 zł / mb"
+  },
+  {
+    "name": "Schody drewniane",
+    "description": "Samonośne, dywanowe i na beton, z balustradą.",
+    "price_from": "od 12 000 zł"
+  },
+  {
+    "name": "Blaty z litego drewna",
+    "description": "Dąb, jesion, orzech. Olejowane i gotowe do montażu.",
+    "price_from": "od 900 zł / mb"
+  },
+  {
+    "name": "Meble łazienkowe i drzwi",
+    "description": "Z materiałów odpornych na wilgoć, drzwi na wymiar.",
+    "price_from": "wycena indywidualna"
+  }
+]

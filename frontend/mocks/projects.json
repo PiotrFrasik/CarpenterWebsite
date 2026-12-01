@@ -1,0 +1,61 @@
+[
+  {
+    "id": 1,
+    "title": "Kuchnia w kształcie L",
+    "category": "kitchen",
+    "material": "dąb olejowany",
+    "images": [
+      { "thumb": "mocks/img/kuchnia-l-1.svg", "full": "mocks/img/kuchnia-l-1.svg", "alt": "Kuchnia w kształcie L z frontami z dębu" },
+      { "thumb": "mocks/img/kuchnia-l-2.svg", "full": "mocks/img/kuchnia-l-2.svg", "alt": "Narożnik kuchni z blatem z dębu" },
+      { "thumb": "mocks/img/kuchnia-l-3.svg", "full": "mocks/img/kuchnia-l-3.svg", "alt": "Kuchnia w kształcie L" }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Schody dywanowe",
+    "category": "stairs",
+    "material": "jesion",
+    "images": [
+      { "thumb": "mocks/img/schody-1.svg", "full": "mocks/img/schody-1.svg", "alt": "Jesionowe schody dywanowe na betonie" },
+      { "thumb": "mocks/img/schody-2.svg", "full": "mocks/img/schody-2.svg", "alt": "Schody dywanowe" }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Garderoba pod skosem",
+    "category": "wardrobes",
+    "material": "płyta Egger",
+    "images": [
+      { "thumb": "mocks/img/garderoba-1.svg", "full": "mocks/img/garderoba-1.svg", "alt": "Garderoba dopasowana do skosu dachu" }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Kuchnia z wyspą",
+    "category": "kitchen",
+    "material": "fronty frezowane",
+    "images": [
+      { "thumb": "mocks/img/kuchnia-wyspa-1.svg", "full": "mocks/img/kuchnia-wyspa-1.svg", "alt": "Kuchnia z wyspą i frezowanymi frontami" },
+      { "thumb": "mocks/img/kuchnia-wyspa-2.svg", "full": "mocks/img/kuchnia-wyspa-2.svg", "alt": "Kuchnia z wyspą" }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Stół z litego orzecha",
+    "category": "other",
+    "material": "orzech",
+    "images": [
+      { "thumb": "mocks/img/stol-1.svg", "full": "mocks/img/stol-1.svg", "alt": "Stół z litego orzecha" }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Szafa przesuwna",
+    "category": "wardrobes",
+    "material": "fornir dębowy",
+    "images": [
+      { "thumb": "mocks/img/szafa-1.svg", "full": "mocks/img/szafa-1.svg", "alt": "Szafa z drzwiami przesuwnymi z forniru dębowego" },
+      { "thumb": "mocks/img/szafa-2.svg", "full": "mocks/img/szafa-2.svg", "alt": "Wnętrze szafy przesuwnej" }
+    ]
+  }
+]

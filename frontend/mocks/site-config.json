@@ -1,0 +1,22 @@
+{
+  "company_name": "Słoje – Pracownia Stolarska",
+  "phone": "+48600000000",
+  "whatsapp_number": "48600000000",
+  "whatsapp_message": "Dzień dobry, piszę ze strony w sprawie mebli na wymiar.",
+  "email": "kontakt@example.pl",
+  "address": "ul. Przykładowa 1, 00-000 Miejscowość",
+  "opening_hours": "Pon–Pt 7:00–16:00, sob. po umówieniu",
+  "about_title": "Jan Kowalski, stolarz od 1989 roku",
+  "about_text": "Warsztat prowadzę od ponad trzydziestu lat. Fachu uczyłem się od ojca, a dziś robię meble, które mają służyć przez pokolenia.\n\nKażdy projekt prowadzę osobiście: od pomiaru, przez produkcję w warsztacie, po montaż u klienta.",
+  "materials_text": "Płyty Egger i Kronospan, okucia Blum, lite drewno: dąb, jesion, orzech.",
+  "facebook_url": "https://www.facebook.com/",
+  "instagram_url": "https://www.instagram.com/",
+  "google_maps_url": "https://www.google.com/maps",
+  "nip": "000-000-00-00",
+  "theme": "b",
+  "demo_mode": true,
+  "hero_image": "mocks/img/hero.svg",
+  "owner_photo": "mocks/img/owner.svg",
+  "projects_count": "500+",
+  "warranty_years": 5
+}
