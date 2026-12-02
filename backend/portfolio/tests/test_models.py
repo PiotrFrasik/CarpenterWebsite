@@ -1,16 +1,7 @@
-import io
-
 import pytest
-from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 
 from portfolio.models import Project, ProjectImage
-
-
-def make_image(name="photo.jpg", size=(2000, 1500)):
-    buffer = io.BytesIO()
-    Image.new("RGB", size, "brown").save(buffer, format="JPEG")
-    return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/jpeg")
 
 
 @pytest.mark.django_db
@@ -34,7 +25,7 @@ def test_projects_sorted_by_order():
 
 
 @pytest.mark.django_db
-def test_project_images_sorted_by_order():
+def test_project_images_sorted_by_order(make_image):
     project = Project.objects.create(
         title="Built-in wardrobe",
         category=Project.Category.WARDROBES,
@@ -58,7 +49,7 @@ def test_project_images_sorted_by_order():
 
 
 @pytest.mark.django_db
-def test_deleting_project_deletes_photos():
+def test_deleting_project_deletes_photos(make_image):
     project = Project.objects.create(
         title="Built-in wardrobe",
         category=Project.Category.WARDROBES,
@@ -79,7 +70,7 @@ def test_deleting_project_deletes_photos():
 
 
 @pytest.mark.django_db
-def test_thumb_is_webp_and_max_800px():
+def test_thumb_is_webp_and_max_800px(make_image):
     project = Project.objects.create(
         title="Custom kitchen",
         category=Project.Category.KITCHEN,

@@ -2,8 +2,6 @@ from django.urls import reverse
 
 from portfolio.models import Project, ProjectImage
 
-from .test_models import make_image
-
 
 def test_projects_only_published_returns_200(client, db):
     Project.objects.create(
@@ -43,7 +41,7 @@ def test_projects_filter_by_category_returns_200(client, db):
     assert titles == ["Project_kitchen"]
 
 
-def test_projects_empty_alt_uses_title_returns_200(client, db):
+def test_projects_empty_alt_uses_title_returns_200(client, db, make_image):
     title = "Published project"
 
     project = Project.objects.create(
@@ -61,7 +59,7 @@ def test_projects_empty_alt_uses_title_returns_200(client, db):
     assert response.json()[0]["images"][0]["alt"] == title
 
 
-def test_projects_image_has_thumb_full_and_alt_returns_200(client, db):
+def test_projects_image_has_thumb_full_and_alt_returns_200(client, db, make_image):
     project = Project.objects.create(title="Kitchen", category=Project.Category.KITCHEN)
     ProjectImage.objects.create(project=project, image=make_image("photo.jpg"))
 
