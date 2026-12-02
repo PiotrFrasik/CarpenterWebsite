@@ -2,8 +2,10 @@ from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
+from django.core import mail
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.mail import EmailMessage
 from django.urls import reverse
 from django.utils import timezone
 from icalendar import Calendar
@@ -205,6 +207,7 @@ def test_inquiry_honeypot_returns_201(client, db):
 
     assert response.status_code == 201
     assert Inquiry.objects.count() == 0
+    assert len(mail.outbox) == 0
 
 
 def test_inquiry_with_pdf_returns_201(client, db):
@@ -242,13 +245,113 @@ def test_inquiry_too_many_requests_returns_429(client, db):
     assert response.status_code == 429
 
 
-# --- GET /calendar/<token>.ics ---
+# --- POST /api/inquiries/: emails ---
+
+
 @pytest.fixture
 def site_config(db):
     config = SiteConfig.get_solo()
     config.company_name = "Carpenter Company"
+    config.email = "carpenter@example.com"
     config.save()
     return config
+
+
+def test_inquiry_sends_owner_email_returns_201(client, site_config):
+    response = client.post(reverse("inquiries"), VALID)
+
+    assert response.status_code == 201
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == [site_config.email]
+    assert mail.outbox[0].reply_to == []
+    assert "John Smith" in mail.outbox[0].subject
+
+
+def test_inquiry_with_email_sends_two_emails_returns_201(client, site_config):
+    email = "jan@example.com"
+    response = client.post(reverse("inquiries"), {**VALID, "email": email})
+
+    assert response.status_code == 201
+    assert len(mail.outbox) == 2
+    assert mail.outbox[0].to == [site_config.email]
+    assert mail.outbox[0].reply_to == [email]
+
+    assert mail.outbox[1].to == [email]
+    assert mail.outbox[1].reply_to == [site_config.email]
+    # no slot, so no .ics
+    assert mail.outbox[1].attachments == []
+
+
+def test_inquiry_with_slot_attaches_ics_returns_201(client, site_config, monday_hours):
+    email = "jan@example.com"
+    slot_start = "2026-11-30T09:30:00+01:00"
+    response = client.post(
+        reverse("inquiries"), {**VALID, "email": email, "slot_start": slot_start}
+    )
+
+    assert response.status_code == 201
+    assert len(mail.outbox) == 2
+    assert mail.outbox[0].to == [site_config.email]
+    assert mail.outbox[0].reply_to == [email]
+
+    assert mail.outbox[1].to == [email]
+    assert mail.outbox[1].reply_to == [site_config.email]
+    assert mail.outbox[1].attachments[0].filename == "pomiar.ics"
+    assert mail.outbox[1].attachments[0].mimetype == "text/calendar"
+    assert "DTSTART:20261130T083000Z" in mail.outbox[1].attachments[0].content
+
+
+def test_inquiry_with_pdf_attaches_file_returns_201(client, site_config):
+    pdf = SimpleUploadedFile(
+        "offer.pdf", b"%PDF-1.4 test", content_type="application/pdf"
+    )
+    response = client.post(reverse("inquiries"), {**VALID, "attachment": pdf})
+
+    assert response.status_code == 201
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == [site_config.email]
+    assert mail.outbox[0].reply_to == []
+    assert mail.outbox[0].attachments[0].filename == "offer.pdf"
+    assert mail.outbox[0].attachments[0].mimetype == "application/pdf"
+    assert mail.outbox[0].attachments[0].content == b"%PDF-1.4 test"
+
+
+def test_inquiry_without_site_email_returns_201(client, db, caplog):
+    response = client.post(reverse("inquiries"), VALID)
+
+    assert response.status_code == 201
+    assert len(mail.outbox) == 0
+    assert "Owner email skipped" in caplog.text
+
+
+def test_inquiry_name_with_newline_returns_201(client, site_config):
+    name = "Jan\nKowalski"
+    response = client.post(reverse("inquiries"), {**VALID, "name": name})
+
+    assert response.status_code == 201
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == [site_config.email]
+    assert mail.outbox[0].reply_to == []
+    assert "\n" not in mail.outbox[0].subject
+
+
+def fail(*args, **kwargs):
+    # Simulates an SMTP outage.
+    raise OSError("SMTP down")
+
+
+def test_inquiry_email_failure_returns_201(client, site_config, monkeypatch, caplog):
+    monkeypatch.setattr(EmailMessage, "send", fail)
+
+    response = client.post(reverse("inquiries"), VALID)
+
+    assert response.status_code == 201
+    assert Inquiry.objects.count() == 1
+    assert len(mail.outbox) == 0
+    assert "Owner email failed" in caplog.text
+
+
+# --- GET /calendar/<token>.ics ---
 
 
 def make_inquiry(slot_start=None, status=Inquiry.Status.NEW):
