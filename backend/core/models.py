@@ -2,6 +2,8 @@ import secrets
 
 from django.core.validators import RegexValidator
 from django.db import models
+from imagekit.models import ImageSpecField
+from imagekit.processors import ResizeToFit
 from solo.models import SingletonModel
 
 
@@ -52,6 +54,43 @@ class SiteConfig(SingletonModel):
     )
 
     demo_mode = models.BooleanField("Tryb demo", default=False)
+
+    hero_image = models.ImageField(
+        "Zdjęcie w nagłówku",
+        upload_to="site/",
+        blank=True,
+    )
+    hero_webp = ImageSpecField(
+        source="hero_image",
+        processors=[ResizeToFit(1920, 1920, upscale=False)],
+        format="WEBP",
+        options={"quality": 80},
+    )
+
+    owner_photo = models.ImageField(
+        "Zdjęcie właściciela",
+        upload_to="site/",
+        blank=True,
+    )
+    owner_photo_webp = ImageSpecField(
+        source="owner_photo",
+        processors=[ResizeToFit(800, 800, upscale=False)],
+        format="WEBP",
+        options={"quality": 80},
+    )
+
+    projects_count = models.CharField(
+        "Liczba realizacji",
+        max_length=20,
+        blank=True,
+        help_text="Pokazywana na pasku pod nagłówkiem strony, np. „500+”. Zostaw puste, żeby jej nie pokazywać.",
+    )
+    warranty_years = models.PositiveSmallIntegerField(
+        "Gwarancja (lata)",
+        null=True,
+        blank=True,
+        help_text="Liczba lat gwarancji. Zostaw puste, żeby jej nie pokazywać.",
+    )
 
     # Internal fields below: never add them to the API serializer.
     # Used by the reviews endpoint to fetch Google reviews.
