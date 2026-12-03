@@ -44,15 +44,15 @@ class ProjectImage(models.Model):
 
     thumb = ImageSpecField(
         source="image",
-        processors=[ResizeToFit(800, 800)],
+        processors=[ResizeToFit(800, 800, upscale=False)],
         format="WEBP",
-        options={"quality": 80},
+        options={"quality": 75},
     )
     full = ImageSpecField(
         source="image",
-        processors=[ResizeToFit(1920, 1920)],
+        processors=[ResizeToFit(1920, 1920, upscale=False)],
         format="WEBP",
-        options={"quality": 80},
+        options={"quality": 75},
     )
 
     class Meta:

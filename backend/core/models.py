@@ -64,7 +64,7 @@ class SiteConfig(SingletonModel):
         source="hero_image",
         processors=[ResizeToFit(1920, 1920, upscale=False)],
         format="WEBP",
-        options={"quality": 80},
+        options={"quality": 75},
     )
 
     owner_photo = models.ImageField(
@@ -76,7 +76,7 @@ class SiteConfig(SingletonModel):
         source="owner_photo",
         processors=[ResizeToFit(800, 800, upscale=False)],
         format="WEBP",
-        options={"quality": 80},
+        options={"quality": 75},
     )
 
     projects_count = models.CharField(
