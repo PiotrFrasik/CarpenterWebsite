@@ -6,11 +6,11 @@
 
 // Keys match SiteConfig.theme in the backend; names are shown in the demo bar.
 export const THEMES = {
-  b: "Skandynawski",
+  a: "Jasny błękit",
+  b: "Plakatowy",
   c: "Edytorski",
-  d: "Ciepły",
-  e: "Jasny błękit",
-  g: "Plakatowy",
+  d: "Skandynawski",
+  e: "Ciepły",
 };
 
 // Used when site-config cannot be loaded, so the page still shows up.

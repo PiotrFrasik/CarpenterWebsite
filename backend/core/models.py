@@ -43,11 +43,11 @@ class SiteConfig(SingletonModel):
     google_maps_url = models.URLField("Link do Google Maps", blank=True)
 
     class Theme(models.TextChoices):
-        SCANDINAVIAN = "b", "B – Skandynawski"
+        LIGHT_BLUE = "a", "A – Jasny błękit"
+        POSTER = "b", "B – Plakatowy"
         EDITORIAL = "c", "C – Edytorski"
-        WARM_SCANDINAVIAN = "d", "D – Ciepły skandynawski"
-        LIGHT_BLUE = "e", "E – Jasny błękit"
-        POSTER = "g", "G – Plakatowy"
+        SCANDINAVIAN = "d", "D – Skandynawski"
+        WARM_SCANDINAVIAN = "e", "E – Ciepły skandynawski"
 
     theme = models.CharField(
         "Motyw", max_length=1, choices=Theme.choices, default=Theme.POSTER
