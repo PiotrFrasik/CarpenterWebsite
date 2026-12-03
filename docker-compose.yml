@@ -38,3 +38,4 @@ services:
 
 volumes:
   postgres_data:
+    name: carpenter_postgres_data
