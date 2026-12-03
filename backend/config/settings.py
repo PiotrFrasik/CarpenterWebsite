@@ -28,6 +28,10 @@ DEBUG = env.bool("DJANGO_DEBUG", default=False)
 
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
 
+# Behind nginx Django sees plain http, while the browser sends an https Origin.
+# Without the site's address here, the admin login fails the CSRF check (403).
+CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
+
 
 # Application definition
 
@@ -55,6 +59,11 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+# Another Django app (kuriozum) runs on the same domain: separate cookie names,
+# so logging in to one admin does not log you out of the other.
+SESSION_COOKIE_NAME = "carpenter_sessionid"
+CSRF_COOKIE_NAME = "carpenter_csrftoken"
 
 ROOT_URLCONF = "config.urls"
 
@@ -125,9 +134,13 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = "static/"
+# Site under a sub-path (nginx strips it before Django): Django adds it back
+# to every link it builds (admin, photos, static files). Empty locally.
+FORCE_SCRIPT_NAME = env("DJANGO_SCRIPT_NAME", default=None)  # "/pracownia-stolarska"
+URL_PREFIX = FORCE_SCRIPT_NAME or ""
+STATIC_URL = f"{URL_PREFIX}/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-MEDIA_URL = "media/"
+MEDIA_URL = f"{URL_PREFIX}/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 # imagekit: generate thumbnails on upload, skip disk checks on every .url.
@@ -152,6 +165,9 @@ REST_FRAMEWORK = {
     # Public API, nobody logs in here. Without session auth, a logged-in admin
     # does not trigger DRF's CSRF check (403) when sending the inquiry form.
     "DEFAULT_AUTHENTICATION_CLASSES": [],
+    # Proxies in front of Django (nginx = 1, Cloudflare + nginx = 2). The rate
+    # limit takes the visitor's IP from X-Forwarded-For, counting from the end.
+    "NUM_PROXIES": env.int("DJANGO_NUM_PROXIES", default=1),
 }
 
 # GDPR: how long inquiries are kept before delete_old_inquiries removes them.
