@@ -23,16 +23,15 @@ export const api = {
   getSiteConfig: () => get("site-config/"),
   getProjects: (category) => get("projects/", { category }),
   getServices: () => get("services/"),
-  getReviews: () => get("reviews/"),
+  getReviews: (demoMode) =>
+    config.demoMockReviews && demoMode ? getMock("reviews/") : get("reviews/"),
   getSlots: (from, days) => get("slots/", { from, days }),
   createInquiry: (formData) => post("inquiries/", formData),
 };
 
 async function get(path, params = {}) {
   if (config.useMocks) {
-    const data = await readJson(await fetch(config.mocksBaseUrl + MOCK_FILES[path]));
-    const filter = MOCK_FILTERS[path];
-    return filter ? filter(data, params) : data;
+    return getMock(path, params);
   }
   const query = new URLSearchParams(withoutEmpty(params)).toString();
   const url = config.apiBaseUrl + path + (query ? `?${query}` : "");
@@ -77,6 +76,12 @@ function wait(ms) {
 }
 
 // --- Mocks -------------------------------------------------------------------
+
+async function getMock(path, params = {}) {
+  const data = await readJson(await fetch(config.mocksBaseUrl + MOCK_FILES[path]));
+  const filter = MOCK_FILTERS[path];
+  return filter ? filter(data, params) : data;
+}
 
 const MOCK_FILES = {
   "site-config/": "site-config.json",

@@ -6,4 +6,7 @@ export const config = {
   useMocks: false,
   apiBaseUrl: "/api/",
   mocksBaseUrl: "mocks/",
+  // Temporary, until the backend has /api/reviews/ (step 4): the demo site
+  // (demo_mode) shows mocks/reviews.json. A client's site never does.
+  demoMockReviews: true,
 };

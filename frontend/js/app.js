@@ -14,11 +14,14 @@ import { applyTheme, DEFAULT_THEME, pickTheme } from "./theme.js";
 // default theme after this time instead of a blank page.
 const SHOW_PAGE_AFTER_MS = 3000;
 
+// One request, shared by the sections that need it.
+const siteConfig = api.getSiteConfig();
+
 const sections = {
   "site config": async () => {
     const fallback = setTimeout(() => applyTheme(DEFAULT_THEME), SHOW_PAGE_AFTER_MS);
     try {
-      const config = await api.getSiteConfig();
+      const config = await siteConfig;
       const theme = pickTheme(config);
       renderSiteConfig(config);
       // After the texts are filled in, so the page shows up complete.
@@ -39,7 +42,8 @@ const sections = {
   // Google can be down or slow: then the reviews section simply disappears.
   reviews: async () => {
     try {
-      renderReviews(await api.getReviews());
+      const { demo_mode } = await siteConfig;
+      renderReviews(await api.getReviews(demo_mode));
     } catch (error) {
       hideReviews();
       throw error;
