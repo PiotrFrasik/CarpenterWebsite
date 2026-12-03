@@ -1,6 +1,6 @@
 services:
 
-  db:
+  carpenter-db:
     image: postgres:18
     container_name: postgres-carpenter
     restart: unless-stopped
@@ -12,29 +12,30 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - carpenter_postgres_data:/var/lib/postgresql
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
 
 
-  web:
+  carpenter-web:
     build: ./backend
     container_name: django-carpenter
     restart: unless-stopped
     command: sh -c "python manage.py migrate && python manage.py collectstatic --noinput && exec gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 3"
     environment:
-      POSTGRES_HOST: db
+      POSTGRES_HOST: carpenter-db
       POSTGRES_PORT: "5432"
     volumes:
       - ./backend/media:/app/media
       - ./backend/staticfiles:/app/staticfiles
     ports:
-      - "127.0.0.1:${WEB_PORT:-8001}:8000"
+      - "127.0.0.1:${WEB_PORT:-8002}:8000"
     env_file:
       - .env
     depends_on:
-      db:
+      carpenter-db:
         condition: service_healthy
 
 volumes:
-  postgres_data:
+  carpenter_postgres_data:
+    name: carpenter_postgres_data
