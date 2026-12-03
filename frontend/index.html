@@ -17,7 +17,7 @@
   <!-- The page stays hidden until site-config brings the theme, so ask for it
        right away, together with the JS (api.js then gets this response).
        Same address as config.apiBaseUrl + "site-config/". -->
-  <link rel="preload" href="/api/site-config/" as="fetch" crossorigin>
+  <link rel="preload" href="api/site-config/" as="fetch" crossorigin>
   <!-- Every module app.js imports, directly or not. Without this list the
        browser finds them level by level (app.js -> sections -> api.js -> ...),
        one round trip per level; with it, all of them download at once.
