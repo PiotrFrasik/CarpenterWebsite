@@ -60,8 +60,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# Another Django app (kuriozum) runs on the same domain: separate cookie names,
-# so logging in to one admin does not log you out of the other.
+
 SESSION_COOKIE_NAME = "carpenter_sessionid"
 CSRF_COOKIE_NAME = "carpenter_csrftoken"
 
@@ -163,10 +162,10 @@ REST_FRAMEWORK = {
         "inquiries": "5/hour",
     },
     # Public API, nobody logs in here. Without session auth, a logged-in admin
-    # does not trigger DRF's CSRF check (403) when sending the inquiry form.
+    # does not trigger DRF's CSRF check when sending the inquiry form.
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     # Proxies in front of Django (nginx = 1, Cloudflare + nginx = 2). The rate
-    # limit takes the visitor's IP from X-Forwarded-For, counting from the end.
+    # limit takes the visitor's IP.
     "NUM_PROXIES": env.int("DJANGO_NUM_PROXIES", default=1),
 }
 
