@@ -16,6 +16,15 @@ export function el(tag, attributes = {}, children = []) {
   return element;
 }
 
+// Hides a section that has nothing to show, and every link pointing to it
+// (menu, buttons), so no link leads to an empty or missing section.
+export function hideSection(section) {
+  section.hidden = true;
+  for (const link of document.querySelectorAll(`a[href="#${section.id}"]`)) {
+    (link.closest("li") ?? link).hidden = true;
+  }
+}
+
 // Only http(s) links from the API end up in href/src (no "javascript:" etc.).
 export function isHttpUrl(value) {
   if (!value) {

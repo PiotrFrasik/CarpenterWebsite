@@ -6,7 +6,7 @@
 // over it, while something inside has focus, after the visitor scrolls it,
 // and when the pause button is pressed. With "reduce motion" switched on in
 // the system it never moves by itself.
-import { el, isHttpUrl } from "../dom.js";
+import { el, hideSection, isHttpUrl } from "../dom.js";
 import { formatRating, pluralize } from "../format.js";
 
 const MAX_REVIEWS = 10;
@@ -49,10 +49,7 @@ export function renderReviews(data) {
 
 // No reviews or the request failed: hide the section and links pointing to it.
 export function hideReviews() {
-  section.hidden = true;
-  for (const link of document.querySelectorAll('a[href="#opinie"]')) {
-    (link.closest("li") ?? link).hidden = true;
-  }
+  hideSection(section);
 }
 
 // --- Content ---------------------------------------------------------------

@@ -14,6 +14,27 @@
   <link rel="stylesheet" href="css/themes/d.css">
   <link rel="stylesheet" href="css/themes/e.css">
   <script type="module" src="js/app.js"></script>
+  <!-- The page stays hidden until site-config brings the theme, so ask for it
+       right away, together with the JS (api.js then gets this response).
+       Same address as config.apiBaseUrl + "site-config/". -->
+  <link rel="preload" href="/api/site-config/" as="fetch" crossorigin>
+  <!-- Every module app.js imports, directly or not. Without this list the
+       browser finds them level by level (app.js -> sections -> api.js -> ...),
+       one round trip per level; with it, all of them download at once.
+       A module missing here still works, it just loads later. -->
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/dom.js">
+  <link rel="modulepreload" href="js/format.js">
+  <link rel="modulepreload" href="js/lightbox.js">
+  <link rel="modulepreload" href="js/theme.js">
+  <link rel="modulepreload" href="js/sections/demo-switcher.js">
+  <link rel="modulepreload" href="js/sections/gallery.js">
+  <link rel="modulepreload" href="js/sections/inquiry-form.js">
+  <link rel="modulepreload" href="js/sections/reviews.js">
+  <link rel="modulepreload" href="js/sections/services.js">
+  <link rel="modulepreload" href="js/sections/site-config.js">
+  <link rel="modulepreload" href="js/sections/slot-picker.js">
   <!-- Without JS the theme never arrives; show the page anyway (see base.css). -->
   <noscript><style>html:not([data-theme]) body { visibility: visible; }</style></noscript>
 </head>

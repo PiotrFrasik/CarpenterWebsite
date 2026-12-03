@@ -1,7 +1,7 @@
 // "Realizacje": project cards from GET /api/projects/ with category filters.
 // All projects are loaded once and filtered in the browser, so switching
 // a filter is instant and needs no extra request.
-import { el, isHttpUrl } from "../dom.js";
+import { el, hideSection, isHttpUrl } from "../dom.js";
 import { pluralize } from "../format.js";
 import { openLightbox } from "../lightbox.js";
 
@@ -19,7 +19,7 @@ export function renderGallery(allProjects) {
   // A project without photos has nothing to show in a photo gallery.
   const projects = allProjects.filter((project) => isHttpUrl(project.images[0]?.thumb));
   if (projects.length === 0) {
-    hideSection();
+    hideSection(section);
     return;
   }
 
@@ -76,12 +76,4 @@ function applyFilter(category) {
   }
   // Read out by screen readers, invisible on screen.
   status.textContent = `Pokazano ${visible} ${pluralize(visible, "realizację", "realizacje", "realizacji")}.`;
-}
-
-// No projects at all: hide the section and every link pointing to it.
-function hideSection() {
-  section.hidden = true;
-  for (const link of document.querySelectorAll('a[href="#realizacje"]')) {
-    (link.closest("li") ?? link).hidden = true;
-  }
 }
