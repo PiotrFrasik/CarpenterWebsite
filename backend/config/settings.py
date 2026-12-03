@@ -149,6 +149,9 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "inquiries": "5/hour",
     },
+    # Public API, nobody logs in here. Without session auth, a logged-in admin
+    # does not trigger DRF's CSRF check (403) when sending the inquiry form.
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
 }
 
 # GDPR: how long inquiries are kept before delete_old_inquiries removes them.
