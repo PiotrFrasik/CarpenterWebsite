@@ -150,3 +150,6 @@ REST_FRAMEWORK = {
         "inquiries": "5/hour",
     },
 }
+
+# GDPR: how long inquiries are kept before delete_old_inquiries removes them.
+INQUIRY_RETENTION_DAYS = env.int("INQUIRY_RETENTION_DAYS", default=365)

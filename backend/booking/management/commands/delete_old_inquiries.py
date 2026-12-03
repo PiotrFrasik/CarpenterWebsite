@@ -6,6 +6,7 @@ from django.utils import timezone
 from booking.models import Inquiry
 from config import settings
 
+
 class Command(BaseCommand):
     help = "Delete inquiries older than 365 INQUIRY_RETENTION_DAYS (GDPR)."
 
