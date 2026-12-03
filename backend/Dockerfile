@@ -17,7 +17,9 @@ RUN uv sync --locked --no-dev
 
 COPY . .
 
-RUN useradd --system --create-home app
+RUN useradd --system --create-home app \
+    && mkdir -p /app/media /app/staticfiles \
+    && chown app /app/media /app/staticfiles
 USER app
 
 EXPOSE 8000

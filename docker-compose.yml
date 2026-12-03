@@ -25,6 +25,8 @@ services:
     environment:
       POSTGRES_HOST: DB
       POSTGRES_PORT: "5432"
+    volumes:
+      - ./backend/media:/app/media
     ports:
       - "127.0.0.1:8001:8000"
     env_file:
