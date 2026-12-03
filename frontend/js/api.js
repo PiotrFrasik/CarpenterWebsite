@@ -5,6 +5,11 @@ import { config } from "./config.js";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEK_MS = 7 * DAY_MS;
 
+// A request that hangs fails instead of spinning forever. Sending the form
+// gets more time: the attachment (up to 5 MB) may upload slowly on a phone.
+const GET_TIMEOUT_MS = 10_000;
+const POST_TIMEOUT_MS = 30_000;
+
 // 400/409 responses carry field errors, e.g. {"slot_start": ["Termin jest już zajęty"]}.
 export class ApiError extends Error {
   constructor(status, data) {
@@ -31,7 +36,11 @@ async function get(path, params = {}) {
   }
   const query = new URLSearchParams(withoutEmpty(params)).toString();
   const url = config.apiBaseUrl + path + (query ? `?${query}` : "");
-  return readJson(await fetch(url, { headers: { Accept: "application/json" } }));
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(GET_TIMEOUT_MS),
+  });
+  return readJson(response);
 }
 
 async function post(path, formData) {
@@ -44,6 +53,7 @@ async function post(path, formData) {
     method: "POST",
     body: formData,
     headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(POST_TIMEOUT_MS),
   });
   return readJson(response);
 }

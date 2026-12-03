@@ -9,7 +9,9 @@ const FORMATTERS = {
 };
 
 export function renderSiteConfig(config) {
-  document.title = `${config.company_name} · meble na wymiar`;
+  if (config.company_name) {
+    document.title = `${config.company_name} · meble na wymiar`;
+  }
   fillFields(config);
   fillLinks(config);
   renderAboutText(config.about_text);

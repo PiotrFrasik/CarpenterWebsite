@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl" data-theme="b">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="css/themes/e.css">
   <link rel="stylesheet" href="css/themes/g.css">
   <script type="module" src="js/app.js"></script>
+  <!-- Without JS the theme never arrives; show the page anyway (see base.css). -->
+  <noscript><style>html:not([data-theme]) body { visibility: visible; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>

@@ -22,6 +22,14 @@
   }
 }
 
+/* --- Before the theme is known -------------------------------------------- */
+/* The theme comes from GET /api/site-config/. Until JS sets data-theme, the
+   page stays hidden, so there is no flash of a wrong theme, wrong fonts or
+   placeholder texts. Layout still runs, so #anchors in the address work. */
+html:not([data-theme]) body {
+  visibility: hidden;
+}
+
 /* --- Reset ---------------------------------------------------------------- */
 *,
 *::before,

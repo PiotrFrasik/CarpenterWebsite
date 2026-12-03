@@ -1,8 +1,9 @@
 // Where the page gets its data from.
-// useMocks: true  -> JSON files from mocks/ (no backend needed),
-// useMocks: false -> the Django API under apiBaseUrl (step 6).
+// useMocks: false -> the Django API under apiBaseUrl, on the same address as
+//                    the page (nginx on the server, dev_server.py locally),
+// useMocks: true  -> JSON files from mocks/ (frontend work without a backend).
 export const config = {
-  useMocks: true,
+  useMocks: false,
   apiBaseUrl: "/api/",
   mocksBaseUrl: "mocks/",
 };

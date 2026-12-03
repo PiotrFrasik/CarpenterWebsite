@@ -8,16 +8,29 @@ import { initInquiryForm } from "./sections/inquiry-form.js";
 import { hideReviews, renderReviews } from "./sections/reviews.js";
 import { renderServices } from "./sections/services.js";
 import { renderSiteConfig } from "./sections/site-config.js";
-import { applyTheme, pickTheme } from "./theme.js";
+import { applyTheme, DEFAULT_THEME, pickTheme } from "./theme.js";
+
+// The page is hidden until it has a theme. If site-config is slow, show the
+// default theme after this time instead of a blank page.
+const SHOW_PAGE_AFTER_MS = 3000;
 
 const sections = {
   "site config": async () => {
-    const config = await api.getSiteConfig();
-    const theme = pickTheme(config);
-    applyTheme(theme);
-    renderSiteConfig(config);
-    if (config.demo_mode) {
-      initDemoSwitcher(theme);
+    const fallback = setTimeout(() => applyTheme(DEFAULT_THEME), SHOW_PAGE_AFTER_MS);
+    try {
+      const config = await api.getSiteConfig();
+      const theme = pickTheme(config);
+      renderSiteConfig(config);
+      // After the texts are filled in, so the page shows up complete.
+      applyTheme(theme);
+      if (config.demo_mode) {
+        initDemoSwitcher(theme);
+      }
+    } catch (error) {
+      applyTheme(DEFAULT_THEME);
+      throw error;
+    } finally {
+      clearTimeout(fallback);
     }
   },
   gallery: async () => renderGallery(await api.getProjects()),
