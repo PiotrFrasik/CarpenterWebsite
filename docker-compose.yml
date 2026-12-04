@@ -21,7 +21,7 @@ services:
     build: ./backend
     container_name: django-carpenter
     restart: unless-stopped
-    command: sh -c "python manage.py migrate && python manage.py collectstatic --noinput && exec gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 3"
+    command: sh -c "python manage.py migrate && python manage.py collectstatic --noinput && python manage.py generateimages && exec gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 3"
     environment:
       POSTGRES_HOST: carpenter-db
       POSTGRES_PORT: "5432"
