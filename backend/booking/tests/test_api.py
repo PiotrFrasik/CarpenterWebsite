@@ -222,7 +222,7 @@ def test_inquiry_with_pdf_returns_201(client, db):
 def test_inquiry_too_big_attachment_returns_400(client, db):
     # 1 byte over the limit
     pdf = SimpleUploadedFile(
-        "offer.pdf", b"x" * (5 * 1024 * 1024 + 1), content_type="application/pdf"
+        "offer.pdf", b"x" * (15 * 1024 * 1024 + 1), content_type="application/pdf"
     )
     response = client.post(reverse("inquiries"), {**VALID, "attachment": pdf})
 

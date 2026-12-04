@@ -7,12 +7,12 @@ from .models import Inquiry
 from .slots import get_free_slots
 
 FILE_EXTENSIONS = ["jpg", "jpeg", "png", "pdf"]
-MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024  # 15 MB
 
 
 def validate_file_size(file):
     if file.size > MAX_FILE_SIZE_BYTES:
-        raise serializers.ValidationError("Plik może mieć najwyżej 5 MB.")
+        raise serializers.ValidationError("Plik może mieć najwyżej 15 MB.")
     return file
 
 
