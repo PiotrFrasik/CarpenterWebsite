@@ -70,16 +70,16 @@ def test_deleting_project_deletes_photos(make_image):
 
 
 @pytest.mark.django_db
-def test_thumb_is_webp_and_max_800px(make_image):
+def test_thumb_is_webp_cut_to_1200x900(make_image):
     project = Project.objects.create(
         title="Custom kitchen",
         category=Project.Category.KITCHEN,
     )
     photo = ProjectImage.objects.create(
-        project=project, image=make_image(size=(2000, 1500))
+        project=project, image=make_image(size=(1500, 2000))
     )
 
     # Generates a WebP file
     with Image.open(photo.thumb.path) as thumb:
         assert thumb.format == "WEBP"
-        assert thumb.size == (800, 600)
+        assert thumb.size == (1200, 900)

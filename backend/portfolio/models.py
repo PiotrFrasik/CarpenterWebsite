@@ -1,6 +1,6 @@
 from django.db import models
 from imagekit.models import ImageSpecField
-from imagekit.processors import ResizeToFit
+from imagekit.processors import ResizeToFill, ResizeToFit
 
 
 class Project(models.Model):
@@ -44,15 +44,15 @@ class ProjectImage(models.Model):
 
     thumb = ImageSpecField(
         source="image",
-        processors=[ResizeToFit(800, 800, upscale=False)],
+        processors=[ResizeToFill(1200, 900, upscale=False)],
         format="WEBP",
-        options={"quality": 75},
+        options={"quality": 85},
     )
     full = ImageSpecField(
         source="image",
         processors=[ResizeToFit(1920, 1920, upscale=False)],
         format="WEBP",
-        options={"quality": 75},
+        options={"quality": 85},
     )
 
     class Meta:

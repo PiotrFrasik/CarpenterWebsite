@@ -3,7 +3,7 @@ import secrets
 from django.core.validators import RegexValidator
 from django.db import models
 from imagekit.models import ImageSpecField
-from imagekit.processors import ResizeToFit
+from imagekit.processors import ResizeToFill
 from solo.models import SingletonModel
 
 
@@ -62,9 +62,9 @@ class SiteConfig(SingletonModel):
     )
     hero_webp = ImageSpecField(
         source="hero_image",
-        processors=[ResizeToFit(1920, 1920, upscale=False)],
+        processors=[ResizeToFill(1200, 1500, upscale=False)],
         format="WEBP",
-        options={"quality": 75},
+        options={"quality": 85},
     )
 
     owner_photo = models.ImageField(
@@ -74,9 +74,9 @@ class SiteConfig(SingletonModel):
     )
     owner_photo_webp = ImageSpecField(
         source="owner_photo",
-        processors=[ResizeToFit(800, 800, upscale=False)],
+        processors=[ResizeToFill(1200, 1500, upscale=False)],
         format="WEBP",
-        options={"quality": 75},
+        options={"quality": 85},
     )
 
     projects_count = models.CharField(
