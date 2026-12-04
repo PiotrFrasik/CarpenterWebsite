@@ -5,10 +5,9 @@ import { config } from "./config.js";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEK_MS = 7 * DAY_MS;
 
-// A request that hangs fails instead of spinning forever. Sending the form
-// gets more time: the attachment (up to 5 MB) may upload slowly on a phone.
+
 const GET_TIMEOUT_MS = 10_000;
-const POST_TIMEOUT_MS = 30_000;
+const POST_TIMEOUT_MS = 120_000;
 
 // 400/409 responses carry field errors, e.g. {"slot_start": ["Termin jest już zajęty"]}.
 export class ApiError extends Error {

@@ -8,7 +8,7 @@ import { ApiError, api } from "../api.js";
 import { el } from "../dom.js";
 import { clearSlot, loadSlots, selectedSlotLabel } from "./slot-picker.js";
 
-const MAX_FILE_BYTES = 5 * 1024 * 1024; // the same limit as the backend
+const MAX_FILE_BYTES = 15 * 1024 * 1024; // the same limit as the backend
 const FILE_EXTENSIONS = ["jpg", "jpeg", "png", "pdf"];
 const MIN_PHONE_DIGITS = 9;
 
@@ -75,7 +75,7 @@ function validate() {
     if (!FILE_EXTENSIONS.includes(extension)) {
       errors.attachment = ["Dozwolone pliki: JPG, PNG lub PDF."];
     } else if (file.size > MAX_FILE_BYTES) {
-      errors.attachment = ["Plik może mieć najwyżej 5 MB."];
+      errors.attachment = ["Plik może mieć najwyżej 15 MB."];
     }
   }
 
