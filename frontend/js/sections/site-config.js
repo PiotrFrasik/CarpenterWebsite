@@ -22,7 +22,8 @@ export function renderSiteConfig(config) {
   document.getElementById("footer-nip").hidden = !config.nip;
 }
 
-function fillFields(config) {
+// Exported for the privacy policy page, which shows the same company data.
+export function fillFields(config) {
   for (const element of document.querySelectorAll("[data-field]")) {
     const field = element.dataset.field;
     if (!(field in config)) {
@@ -34,7 +35,7 @@ function fillFields(config) {
   }
 }
 
-function fillLinks(config) {
+export function fillLinks(config) {
   for (const link of document.querySelectorAll("[data-link]")) {
     const href = linkFor(link.dataset.link, config);
     // Hide the whole list item, so an empty link does not leave a gap.

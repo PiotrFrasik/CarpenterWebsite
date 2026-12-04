@@ -1227,6 +1227,38 @@ html:has(.lightbox[open]) {
   color: var(--color-text);
 }
 
+/* --- Privacy policy (polityka-prywatnosci.html) ---------------------------- */
+/* Long text: one narrow column, so lines stay easy to read. */
+.legal {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+/* Two classes: wins over the themes' big section titles ([data-theme] h2). */
+.section .legal h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.section .legal h2 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+}
+
+.legal h3 {
+  margin-top: 0.5rem;
+}
+
+.legal ul {
+  display: grid;
+  gap: 0.375rem;
+  padding-left: 1.25rem;
+}
+
+.legal__lead {
+  font-size: 1.1875rem;
+}
+
 /* --- Footer ---------------------------------------------------------------- */
 .site-footer {
   display: flex;
@@ -1259,6 +1291,11 @@ html:has(.lightbox[open]) {
   .site-footer {
     padding-bottom: 2rem;
   }
+}
+
+/* Pages without the floating buttons (privacy policy) need no extra room. */
+body:not(:has(.floating)) .site-footer {
+  padding-bottom: 2rem;
 }
 
 /* --- Floating buttons ------------------------------------------------------ */

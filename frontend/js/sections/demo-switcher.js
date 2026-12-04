@@ -3,7 +3,7 @@
 // The chosen theme goes into the address (?motyw=c), so a link or a page
 // reload keeps it.
 import { el } from "../dom.js";
-import { THEMES, applyTheme } from "../theme.js";
+import { THEMES, applyTheme, keepThemeInLinks } from "../theme.js";
 
 export function initDemoSwitcher(currentTheme) {
   const bar = document.getElementById("demo-bar");
@@ -23,6 +23,7 @@ export function initDemoSwitcher(currentTheme) {
 
   function selectTheme(key) {
     applyTheme(key);
+    keepThemeInLinks(key);
     for (const button of buttons) {
       button.setAttribute("aria-pressed", String(button.dataset.value === key));
     }
@@ -32,5 +33,6 @@ export function initDemoSwitcher(currentTheme) {
   }
 
   list.replaceChildren(...buttons);
+  keepThemeInLinks(currentTheme);
   bar.hidden = false;
 }

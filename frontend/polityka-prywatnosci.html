@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polityka prywatności</title>
+  <meta name="description" content="Jakie dane zbiera strona pracowni stolarskiej, po co i jak długo je przechowuje.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/themes/a.css">
+  <link rel="stylesheet" href="css/themes/b.css">
+  <link rel="stylesheet" href="css/themes/c.css">
+  <link rel="stylesheet" href="css/themes/d.css">
+  <link rel="stylesheet" href="css/themes/e.css">
+  <script type="module" src="js/privacy.js"></script>
+  <!-- Same as on index.html: the page waits for the theme from site-config. -->
+  <link rel="preload" href="api/site-config/" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/dom.js">
+  <link rel="modulepreload" href="js/format.js">
+  <link rel="modulepreload" href="js/theme.js">
+  <link rel="modulepreload" href="js/sections/site-config.js">
+  <noscript><style>html:not([data-theme]) body { visibility: visible; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <!--
+    The policy text is the same for every client. Company data comes from
+    GET /api/site-config/, like on index.html:
+    data-field="<field>"  -> text of the element
+    data-link="<kind>"    -> href of the link; its <li> hides when empty
+    data-if="<field>"     -> shown only when that field is filled in
+  -->
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Menu główne">
+      <a class="nav__logo" href="./" data-keeps-theme data-field="company_name">Pracownia stolarska</a>
+      <a class="button button--primary nav__cta" href="./#wycena" data-keeps-theme>Bezpłatna wycena</a>
+    </nav>
+  </header>
+
+  <main id="main" class="section">
+    <article class="legal">
+      <h1>Polityka prywatności</h1>
+      <p class="legal__lead">Tu wyjaśniamy, jakie dane zbieramy przez tę stronę, po co, jak długo je przechowujemy i jakie masz prawa.</p>
+      <p class="muted">Obowiązuje od 4 grudnia 2026 r.</p>
+
+      <h2>1. Kto przetwarza Twoje dane</h2>
+      <p>Administratorem Twoich danych osobowych jest <strong data-field="company_name">pracownia stolarska prowadząca tę stronę</strong><span data-if="address" hidden>, <span data-field="address"></span></span><span data-if="nip" hidden>, NIP <span data-field="nip"></span></span> (dalej: „my”).</p>
+      <p>W sprawach danych osobowych możesz się z nami skontaktować:</p>
+      <ul>
+        <li hidden>e-mailem: <a data-link="mailto" data-field="email" href="#"></a></li>
+        <li hidden>telefonicznie: <a data-link="tel" data-field="phone" href="#"></a></li>
+        <li data-if="address" hidden>listownie: <span data-field="address"></span></li>
+      </ul>
+
+      <h2>2. Jakie dane zbieramy i po co</h2>
+      <h3>Formularz wyceny</h3>
+      <p>Gdy wysyłasz formularz, otrzymujemy Twoje imię i nazwisko oraz numer telefonu, a jeśli je podasz, także adres e-mail, miejscowość, opis zlecenia, wybrany termin pomiaru i załączony plik (zdjęcie lub szkic).</p>
+      <p>Używamy ich, żeby przygotować wycenę, umówić bezpłatny pomiar i skontaktować się z Tobą w tej sprawie. Jeśli podasz e-mail, wyślemy na niego potwierdzenie zgłoszenia.</p>
+      <p>Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania podejmowane na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO).</p>
+
+      <h3>Telefon, e-mail i WhatsApp</h3>
+      <p>Jeśli dzwonisz albo piszesz do nas bezpośrednio, przetwarzamy dane, które sam podasz, żeby odpowiedzieć na Twoje pytanie i przygotować ofertę (art. 6 ust. 1 lit. b i f RODO).</p>
+
+      <h3>Zamówienie</h3>
+      <p>Jeśli zdecydujesz się na zamówienie, Twoje dane będą potrzebne do zawarcia i wykonania umowy (art. 6 ust. 1 lit. b RODO) oraz do wystawienia faktury i prowadzenia księgowości (art. 6 ust. 1 lit. c RODO).</p>
+
+      <h3>Bezpieczeństwo strony</h3>
+      <p>Serwer, na którym działa strona, automatycznie zapisuje techniczne dane o odwiedzinach: adres IP, datę i godzinę, adres otwartej podstrony oraz informacje o przeglądarce. Adres IP służy też do ograniczenia liczby zgłoszeń wysyłanych z jednego adresu, co chroni formularz przed spamem. Robimy to w naszym prawnie uzasadnionym interesie, którym jest bezpieczeństwo strony (art. 6 ust. 1 lit. f RODO).</p>
+
+      <h2>3. Jak długo przechowujemy dane</h2>
+      <ul>
+        <li><strong>Zgłoszenia z formularza:</strong> 12 miesięcy od wysłania, potem są usuwane automatycznie.</li>
+        <li><strong>Załączone pliki:</strong> nie są zapisywane na stronie. Trafiają wyłącznie e-mailem do naszej skrzynki pocztowej, gdzie przechowujemy je nie dłużej niż samo zgłoszenie.</li>
+        <li><strong>Dane związane z zamówieniem:</strong> przez czas wykonania umowy, gwarancji i rękojmi, a dokumenty księgowe przez okres wymagany przepisami podatkowymi (zwykle 5 lat od końca roku podatkowego).</li>
+        <li><strong>Logi serwera:</strong> do 14 dni. Adres IP do ograniczania liczby zgłoszeń: do godziny.</li>
+      </ul>
+      <p>Jeśli wycofasz zgodę, usuniemy Twoje zgłoszenie wcześniej, chyba że dane są nam nadal potrzebne do zawartej umowy.</p>
+
+      <h2>4. Komu przekazujemy dane</h2>
+      <p>Nie sprzedajemy Twoich danych i nie używamy ich do reklam. Dostęp do nich mogą mieć tylko firmy, które pomagają nam prowadzić stronę i obsługiwać zgłoszenia, i tylko w zakresie potrzebnym do tej pomocy:</p>
+      <ul>
+        <li>firma hostingowa, na której serwerze działa strona,</li>
+        <li>dostawca poczty e-mail, przez którego wysyłamy i odbieramy wiadomości,</li>
+        <li>biuro rachunkowe, jeśli dojdzie do zamówienia.</li>
+      </ul>
+      <p>Firmy te przetwarzają dane na nasze polecenie, na podstawie umowy powierzenia przetwarzania danych. Jeśli któraś z nich przetwarza dane poza Europejskim Obszarem Gospodarczym (np. w USA), odbywa się to na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni poziom ochrony danych albo standardowych klauzul umownych.</p>
+
+      <h2>5. Pliki cookies i usługi zewnętrzne</h2>
+      <p>Strona nie używa plików cookies ani narzędzi do śledzenia, analityki czy reklamy. Czcionki i zdjęcia ładują się z naszego serwera.</p>
+      <p>Jeśli na stronie widać opinie Google, pobiera je nasz serwer z publicznego profilu firmy w Google. Pokazujemy imię autora, ocenę, treść i datę opinii. Twoja przeglądarka nie łączy się przy tym z Google.</p>
+      <p>Na stronie są linki do Google Maps, Facebooka, Instagrama i WhatsAppa. Dopiero po kliknięciu w taki link przechodzisz do serwisu danej firmy i od tej chwili obowiązuje jej polityka prywatności.</p>
+
+      <h2>6. Twoje prawa</h2>
+      <p>Masz prawo do:</p>
+      <ul>
+        <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+        <li>sprostowania (poprawienia) danych,</li>
+        <li>usunięcia danych,</li>
+        <li>ograniczenia przetwarzania,</li>
+        <li>przenoszenia danych,</li>
+        <li>sprzeciwu wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie,</li>
+        <li>wycofania zgody w dowolnym momencie; nie wpływa to na zgodność z prawem przetwarzania przed jej wycofaniem.</li>
+      </ul>
+      <p>Żeby skorzystać z tych praw, skontaktuj się z nami (dane w punkcie 1). Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>.</p>
+
+      <h2>7. Czy musisz podać dane</h2>
+      <p>Podanie danych jest dobrowolne, ale bez imienia i numeru telefonu nie możemy przyjąć zgłoszenia ani przygotować wyceny. Nie podejmujemy wobec Ciebie decyzji w sposób zautomatyzowany i nie profilujemy Cię.</p>
+
+      <h2>8. Zmiany polityki</h2>
+      <p>Jeśli zmienimy sposób przetwarzania danych, zaktualizujemy tę stronę i datę na jej początku.</p>
+
+      <p><a class="button button--outline" href="./" data-keeps-theme>Wróć na stronę główną</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-field="company_name"></span><span data-if="nip" hidden> · NIP <span data-field="nip"></span></span></p>
+    <ul class="site-footer__links">
+      <li><a data-link="facebook_url" href="#">Facebook</a></li>
+      <li><a data-link="instagram_url" href="#">Instagram</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

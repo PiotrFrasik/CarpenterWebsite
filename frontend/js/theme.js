@@ -29,6 +29,16 @@ export function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
 }
 
+// Demo site: links between its pages (main page <-> privacy policy) carry
+// ?motyw=, so the theme a visitor picked stays when they move between them.
+export function keepThemeInLinks(theme) {
+  for (const link of document.querySelectorAll("a[data-keeps-theme]")) {
+    const url = new URL(link.getAttribute("href"), window.location.href);
+    url.searchParams.set("motyw", theme);
+    link.href = url;
+  }
+}
+
 function isTheme(key) {
   return Object.hasOwn(THEMES, key ?? "");
 }
