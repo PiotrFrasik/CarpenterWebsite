@@ -130,6 +130,46 @@
   }
 }
 
+/* With a hero photo: the photo fills the hero and the text sits on it.
+   Without one, the layout above stays. */
+[data-theme="c"] .hero:has(.hero__media:not([hidden])) {
+  --color-text: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.9);
+  --color-line: rgb(255 255 255 / 0.4);
+
+  position: relative;
+  isolation: isolate;
+  align-items: end;
+  min-height: min(46rem, 90svh);
+  padding-block: clamp(4rem, 10vw, 7rem) 2.5rem;
+  color: var(--color-text);
+}
+
+[data-theme="c"] .hero:has(.hero__media:not([hidden])) .hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+[data-theme="c"] .hero:has(.hero__media:not([hidden])) .hero__media img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* Even dark layer over the photo, so white text is readable on any picture. */
+[data-theme="c"] .hero:has(.hero__media:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(20 20 20 / 0.6);
+}
+
+[data-theme="c"] .hero:has(.hero__media:not([hidden])) :focus-visible {
+  outline-color: #ffffff;
+}
+
 /* Trust bar: a full-width line above, like a table rule. */
 [data-theme="c"] .trust {
   justify-self: stretch;

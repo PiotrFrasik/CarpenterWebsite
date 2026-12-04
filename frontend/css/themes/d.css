@@ -95,6 +95,47 @@
   aspect-ratio: 16 / 9;
 }
 
+/* With a hero photo: the photo fills the hero and the text sits on it.
+   Without one, the centred layout above stays. */
+[data-theme="d"] .hero:has(.hero__media:not([hidden])) {
+  --color-text: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.9);
+  --color-line: rgb(255 255 255 / 0.35);
+
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  min-height: min(44rem, 88svh);
+  padding-block: clamp(4rem, 10vw, 7rem);
+  color: var(--color-text);
+}
+
+[data-theme="d"] .hero:has(.hero__media:not([hidden])) .hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+[data-theme="d"] .hero:has(.hero__media:not([hidden])) .hero__media img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+/* Even dark layer over the photo, so white text is readable on any picture. */
+[data-theme="d"] .hero:has(.hero__media:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(30 34 38 / 0.6);
+}
+
+[data-theme="d"] .hero:has(.hero__media:not([hidden])) :focus-visible {
+  outline-color: #ffffff;
+}
+
 /* Gallery: white cards (photo + text), 3 per row on wide screens. */
 [data-theme="d"] .gallery {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
