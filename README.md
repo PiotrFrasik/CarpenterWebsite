@@ -39,21 +39,6 @@ The site is fully configurable and built as a ready-made solution for carpenters
 - Frontend: HTML, CSS, JavaScript (ES modules), no build step
 - Deployment: Docker Compose, gunicorn, nginx
 
-## Project structure
-
-```
-backend/
-  config/      settings and routing
-  core/        company details and site settings (SiteConfig)
-  portfolio/   projects and services
-  booking/     inquiries, visit slots, .ics calendar
-  */tests/     tests for each app (pytest)
-  tests/       admin panel tests
-  e2e/         browser tests of the inquiry form (Playwright)
-frontend/      static site, themes in css/themes/
-dev_server.py  local server: frontend and API under one address
-```
-
 ## Environment variables
 
 Server configuration lives in `.env`, with a template in `.env.example`.
