@@ -852,12 +852,6 @@ html:has(.lightbox[open]) {
   height: 1.125rem;
 }
 
-/* Pause button shows "pause" while running and "play" while paused. */
-#reviews-pause[aria-pressed="false"] .icon-play,
-#reviews-pause[aria-pressed="true"] .icon-pause {
-  display: none;
-}
-
 /* Sideways list: swipe, trackpad or arrow keys; snaps to the start of a card. */
 .reviews__track {
   display: flex;

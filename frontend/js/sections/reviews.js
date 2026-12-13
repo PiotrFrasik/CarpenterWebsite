@@ -1,28 +1,18 @@
 // "Opinie klientów": Google reviews from GET /api/reviews/ in a carousel,
 // plus the Google rating in the hero trust bar.
 //
-// The carousel is a sideways-scrolling list (swipe, trackpad, arrow keys)
-// that moves on by itself every few seconds. It stops while the mouse is
-// over it, while something inside has focus, after the visitor scrolls it,
-// and when the pause button is pressed. With "reduce motion" switched on in
-// the system it never moves by itself.
+// The carousel is a sideways-scrolling list that moves only when the visitor
+// wants: arrow buttons, swipe, trackpad or arrow keys. It never moves by
+// itself, so there is nothing to pause.
 import { el, hideSection, isHttpUrl } from "../dom.js";
 import { formatRating, pluralize } from "../format.js";
 
 const MAX_REVIEWS = 10;
-const AUTO_ADVANCE_MS = 6000;
-const QUIET_AFTER_USER_MS = 10000; // no auto-scroll right after the visitor scrolls
 
 const section = document.getElementById("opinie");
 const track = document.getElementById("reviews-list");
 const controls = document.getElementById("reviews-controls");
-const pauseButton = document.getElementById("reviews-pause");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-let pausedByButton = false;
-let mouseOver = false;
-let focusInside = false;
-let lastUserScroll = 0;
 
 export function renderReviews(data) {
   renderTrustRating(data);
@@ -132,67 +122,18 @@ function reviewsCountText(count) {
 function startCarousel() {
   updateControls();
   new ResizeObserver(updateControls).observe(track);
-  reducedMotion.addEventListener("change", updateControls);
 
-  document.getElementById("reviews-prev").addEventListener("click", () => scrollByUser(-1));
-  document.getElementById("reviews-next").addEventListener("click", () => scrollByUser(1));
-  pauseButton.addEventListener("click", () => {
-    pausedByButton = !pausedByButton;
-    pauseButton.setAttribute("aria-pressed", String(pausedByButton));
-  });
-
-  // Hover pause only for a real mouse: on phones a tap would "hover" forever.
-  section.addEventListener("pointerenter", (event) => {
-    mouseOver = event.pointerType === "mouse";
-  });
-  section.addEventListener("pointerleave", () => {
-    mouseOver = false;
-  });
-  section.addEventListener("focusin", () => {
-    focusInside = true;
-  });
-  section.addEventListener("focusout", (event) => {
-    focusInside = section.contains(event.relatedTarget);
-  });
-  for (const type of ["pointerdown", "wheel", "keydown"]) {
-    track.addEventListener(type, markUserScroll, { passive: true });
-  }
-
-  setInterval(autoAdvance, AUTO_ADVANCE_MS);
+  document.getElementById("reviews-prev").addEventListener("click", () => move(-1));
+  document.getElementById("reviews-next").addEventListener("click", () => move(1));
 }
 
-// Buttons only make sense when the cards do not all fit on screen.
+// Arrows only make sense when the cards do not all fit on screen.
 function updateControls() {
   controls.hidden = !canScroll();
-  pauseButton.hidden = reducedMotion.matches;
-}
-
-function autoAdvance() {
-  const quiet = Date.now() - lastUserScroll < QUIET_AFTER_USER_MS;
-  if (
-    !canScroll() ||
-    reducedMotion.matches ||
-    pausedByButton ||
-    mouseOver ||
-    focusInside ||
-    quiet ||
-    document.hidden
-  ) {
-    return;
-  }
-  move(1);
-}
-
-function scrollByUser(direction) {
-  markUserScroll();
-  move(direction);
-}
-
-function markUserScroll() {
-  lastUserScroll = Date.now();
 }
 
 // One card forward or back; from the last card it goes back to the first.
+// With "reduce motion" switched on in the system it jumps instead of sliding.
 function move(direction) {
   const behavior = reducedMotion.matches ? "auto" : "smooth";
   const atStart = track.scrollLeft <= 2;
