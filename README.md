@@ -36,7 +36,7 @@ The site is fully configurable and built as a ready-made solution for carpenters
 ## Tech stack
 
 - Backend: Python 3.13, Django 6.1, Django REST Framework, PostgreSQL 18
-- Frontend: HTML, CSS, JavaScript (ES modules), no build step
+- Frontend: HTML, CSS, JavaScript (ES modules), no build step; generated with AI assistance
 - Deployment: Docker Compose, gunicorn, nginx
 
 ## Environment variables
